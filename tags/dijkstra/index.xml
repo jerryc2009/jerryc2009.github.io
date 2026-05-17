@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Dijkstra on Quill Joins Stars</title>
+    <link>https://jerryc2009.github.io/tags/dijkstra/</link>
+    <description>Recent content in Dijkstra on Quill Joins Stars</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>jerrychoices1998@gmail.com (Quill Joins Stars)</managingEditor>
+    <webMaster>jerrychoices1998@gmail.com (Quill Joins Stars)</webMaster>
+    <lastBuildDate>Sat, 25 Jun 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jerryc2009.github.io/tags/dijkstra/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Python网络分析: GIS最短路径</title>
+      <link>https://jerryc2009.github.io/post/%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84/</link>
+      <pubDate>Sat, 25 Jun 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84/</guid>
+      <description>&lt;h2 id=&#34;前言&#34;&gt;前言&lt;/h2&gt;&#xA;&lt;p&gt;最近看到了《python地理空间分析指南》（第二版）中在第 8.5 章节中最短路径的实现，正好有些工程问题需要用这个算法解决，所以往里边钻研了一些。把代码拿来一&lt;code&gt;RUN&lt;/code&gt;发现，bug还真不少，各种各样的问题，一通解决下来都快一个月了，不过其实也能理解，这书是14年出的好像，networkx都迭代好几个版本了，在查官网的时候安装了好几个虚拟环境才找出问题所在，好在最后也是成功解决，在这里写一篇文章记录一下这个算法的实现和改良，本文所有代码的运行python版本为3.8 。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

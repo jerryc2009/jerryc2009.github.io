@@ -1,0 +1,711 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-cn" itemscope itemtype="http://schema.org/WebPage" data-theme="light">
+  <head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+ 
+
+
+    <title>Python的各种矢量操作合集</title>
+
+  <meta name="description" content="基于geopandas实现各种矢量操作如裁剪和合并等，类似仿arcgis开源复现.">
+  <meta name="author" content="Quill Joins Stars"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/#website",
+  "@type": "WebSite",
+  "name": "Quill Joins Stars",
+  "url": "https://jerryc2009.github.io/"
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/#organization",
+  "@type": "Organization",
+  "name": "Quill Joins Stars",
+  "url": "https://jerryc2009.github.io/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/post/shp%E6%93%8D%E4%BD%9C/",
+  "@type": "WebPage",
+  "breadcrumb": {
+    "@id": "https://jerryc2009.github.io/post/shp%E6%93%8D%E4%BD%9C/#breadcrumb"
+  },
+  "name": "Python的各种矢量操作合集",
+  "url": "https://jerryc2009.github.io/post/shp%E6%93%8D%E4%BD%9C/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/post/shp%E6%93%8D%E4%BD%9C/#breadcrumb",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "item": "https://jerryc2009.github.io/",
+      "name": "Home",
+      "position": 1
+    },
+    {
+      "@type": "ListItem",
+      "item": "https://jerryc2009.github.io/post/",
+      "name": "Posts",
+      "position": 2
+    },
+    {
+      "@type": "ListItem",
+      "item": "https://jerryc2009.github.io/post/shp%E6%93%8D%E4%BD%9C/",
+      "name": "Python的各种矢量操作合集",
+      "position": 3
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/post/shp%E6%93%8D%E4%BD%9C/#article",
+  "@type": "Article",
+  "author": {
+    "@id": "https://jerryc2009.github.io/#author",
+    "name": "Quill Joins Stars",
+    "url": "https://jerryc2009.github.io/"
+  },
+  "dateCreated": "2022-07-25T00:00:00+00:00",
+  "dateModified": "2022-07-25T00:00:00+00:00",
+  "datePublished": "2022-07-25T00:00:00+00:00",
+  "description": "基于geopandas实现各种矢量操作如裁剪和合并等，类似仿arcgis开源复现.",
+  "headline": "Python的各种矢量操作合集",
+  "image": "https://jerryc2009.github.io/img/avatar-icon.png",
+  "inLanguage": "zh-cn",
+  "isPartOf": {
+    "@id": "https://jerryc2009.github.io/post/shp%E6%93%8D%E4%BD%9C/"
+  },
+  "keywords": [
+    "geopandas",
+    "矢量合并",
+    "shapefile",
+    "矢量裁剪"
+  ],
+  "mainEntityOfPage": {
+    "@id": "https://jerryc2009.github.io/post/shp%E6%93%8D%E4%BD%9C/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "logo": {
+      "@type": "ImageObject",
+      "height": 60,
+      "url": "https://jerryc2009.github.io/img/avatar-icon.png",
+      "width": 60
+    },
+    "name": "Quill Joins Stars"
+  },
+  "wordCount": 790
+}
+</script>
+
+
+<meta property="og:url" content="https://jerryc2009.github.io/post/shp%E6%93%8D%E4%BD%9C/">
+  <meta property="og:site_name" content="Quill Joins Stars">
+  <meta property="og:title" content="Python的各种矢量操作合集">
+  <meta property="og:description" content="基于geopandas实现各种矢量操作如裁剪和合并等，类似仿arcgis开源复现.">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2022-07-25T00:00:00+00:00">
+    <meta property="article:modified_time" content="2022-07-25T00:00:00+00:00">
+    <meta property="article:tag" content="Geopandas">
+    <meta property="article:tag" content="矢量合并">
+    <meta property="article:tag" content="Shapefile">
+    <meta property="article:tag" content="矢量裁剪">
+
+  <meta name="twitter:title" content="Python的各种矢量操作合集" />
+  <meta name="twitter:description" content="基于geopandas实现各种矢量操作如裁剪和合并等，类似仿arcgis开源复现.">
+  <meta name="twitter:image" content="https://jerryc2009.github.io/img/avatar-icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href='https://jerryc2009.github.io/img/favicon.ico' rel='icon' type='image/x-icon'/>
+  <meta name="generator" content="Hugo 0.146.7">
+  <link rel="alternate" href="https://jerryc2009.github.io/index.xml" type="application/rss+xml" title="Quill Joins Stars"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"><link rel="stylesheet" href="https://jerryc2009.github.io/css/main.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="https://jerryc2009.github.io/css/syntax.css" /><link rel="stylesheet" href="https://jerryc2009.github.io/css/codeblock.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="https://jerryc2009.github.io/">Quill Joins Stars</a>
+    <div class="d-flex align-items-center">
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="切换导航">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="navbar-nav ms-auto">
+        
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="about" href="/page/about/">about</a>
+            </li>
+          
+        
+
+          
+
+        
+      </ul>
+      
+
+
+    </div>
+
+    
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="Quill Joins Stars" href="https://jerryc2009.github.io/">
+              <img class="avatar-img" src="https://jerryc2009.github.io/img/avatar-icon.png" alt="Quill Joins Stars" />
+             
+            </a>
+          </div>
+        </div>
+      
+    
+
+  </div>
+</nav>
+
+
+
+
+
+    
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="post-heading">
+              
+              
+                <h1>Python的各种矢量操作合集</h1>
+              
+              
+              
+              
+
+
+              
+                <span class="post-meta">
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;发表于 July 25, 2022
+  
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;790&nbsp;个字
+  
+  
+  
+</span>
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+
+
+  </header>
+
+
+    
+  <div class="container" role="main">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <article role="main" class="blog-post">
+          
+
+          
+
+
+          <h3 id="前言">前言</h3>
+<p>由于工程上需要进行各种矢量的逻辑运算，类似arcgis的merge，union等，在开源环境下目前还没有人做过特别好的总结，这里由于涉及的逻辑运算处理很多，所以写一篇文章总结一下。（封面图:wallhaven，侵删）</p>
+<h3 id="多部分到单部分">多部分到单部分</h3>
+<p>这个挺有意思，英文是‘multipart to singleparts’，这个出现的原因是，由于使用分割（<em>segmentation</em>）以后做<code>polygonized</code>会导致‘shapefile polygon to polyline’锯齿化严重，，在做<code>Multipolyline</code>简化的时候，由于shapefile特征之间的离散导致简化会各个特征呈现不同状态，导致简化后反而更复杂。</p>
+<p>那这个解决办法首先是做一次级联（<em>Cascade</em>），但是基于ogr的级联是通过迭代完成的，python在多节点wkt的polyline中循环显得十分缓慢，最后导致循环失败，不得已得找找别的方案。持能不造轮就不造的想法，首先当然是拥向矢量处理的业界大拿——<code>geopandas</code>。二在geopandas中，也轻而易举找到了相关解决方案，如上文所述，使用‘multipart to singleparts’以后，多feature会转为单feature，也就是说他们联合了，变成了单属性，然后通过生成矢量范围的<code>Extend</code>，得到区域的polygon，最后通过求交，得到wkt不重复的<code>multipolyline</code>。技术路线如下：</p>
+<p>由于栅格无法直接转线，所以这里前两个步骤是一种折中方案，第三步求研究区范围和矢量线的交集，实际就是求一个整体的feature，这也是一种变换的思路。</p>
+<p>单特征的polyline简化后，不会出现杂乱的情况。这里由于简化容差（<em>tolerance</em>）设置的数值比较大，所以造成很多转折点都被简化了。实际情况的容差值应该根据其分辨率数值进行设置和调整。</p>
+<p>说了基本原理，其实应该有了大概的一个思路。那实现的代码是通过geopandas的<code>simplify</code>函数直接实现，前处理函数这里也一起给出。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-PYTHON" data-lang="PYTHON"><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">merge_all_feature_in_one</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span><span class="n">output</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="s2">&#34;开始合并feature&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">geom</span> <span class="o">=</span> <span class="n">gdf</span><span class="p">[</span><span class="s1">&#39;geometry&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">new_geom</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">tools</span><span class="o">.</span><span class="n">collect</span><span class="p">(</span><span class="n">geom</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">df</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">&#39;geometry&#39;</span><span class="p">:</span> <span class="p">[</span><span class="n">new_geom</span><span class="p">]}</span>
+</span></span><span class="line"><span class="cl">    <span class="n">new_gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="s2">&#34;EPSG:4326&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">new_gdf</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="s2">&#34;合并完成&#34;</span><span class="p">)</span>
+</span></span></code></pre></div><p>这个主要也是通过geopandas的<code>collect</code>函数实现。</p>
+<p>这个是简化函数，其实也能用作面简化</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">simplifyshp</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">tolerance</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gdf_main</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span>            
+</span></span><span class="line"><span class="cl">    <span class="n">simp</span> <span class="o">=</span> <span class="n">gdf_main</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span> <span class="p">,</span> <span class="n">preserve_topology</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">simp</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+</span></span></code></pre></div><h3 id="影像有效范围提取">影像有效范围提取</h3>
+<p>经过正射校正的影像，往往在投影空间里是有一定旋转角度的，这点在ENVI中能清晰看到，有些实验需要提取影像有效范围，一般思路应该是通过gdal的六参数（<em>Geotransform</em>）取到四个角点，但实际上这样准确吗？或许在没经过正射校正之前是准确的，退一步说其实正射校正是最后的处理步骤，在该步骤之前进行有效区域提取，理论上确实没问题。但是工程上有些地方需要先进行正射校正，这里我就以正射校正为先的思路继续讨论。
+那进行了正射校正以后，六参数不是对应的有效区域的角点，该怎么办呢，我这里就设计了一个二值提取思路，首先将影像二值化，以1为分段点，1一下为0，以上为1，二值化以后进行<code>polygonized</code>，然后根据polygon的属性值选取，就能得到影像有效区域。</p>
+<p>那么先给出二值化函数：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">raster_binary</span><span class="p">(</span><span class="n">input_raster</span><span class="p">,</span><span class="n">out_raster</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dataset</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="n">input_raster</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">im_width</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">RasterXSize</span>
+</span></span><span class="line"><span class="cl">    <span class="n">im_height</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">RasterYSize</span>
+</span></span><span class="line"><span class="cl">    <span class="n">im_geotrans</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">GetGeoTransform</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">im_proj</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">GetProjection</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">im_data</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">ReadAsArray</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">im_width</span><span class="p">,</span> <span class="n">im_height</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl">    <span class="n">ret</span><span class="p">,</span> <span class="n">border0</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">threshold</span><span class="p">(</span><span class="n">im_data</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">THRESH_BINARY</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">write_img</span><span class="p">(</span><span class="n">out_raster</span><span class="p">,</span> <span class="n">im_proj</span><span class="p">,</span> <span class="n">im_geotrans</span><span class="p">,</span> <span class="n">border0</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl">    <span class="k">del</span> <span class="n">dataset</span>
+</span></span></code></pre></div><p>其中辅助函数<code>write_img</code>如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">write_img</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">im_proj</span><span class="p">,</span> <span class="n">im_geotrans</span><span class="p">,</span> <span class="n">im_data</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="s1">&#39;int8&#39;</span> <span class="ow">in</span> <span class="n">im_data</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">datatype</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">GDT_Byte</span>
+</span></span><span class="line"><span class="cl">    <span class="k">elif</span> <span class="s1">&#39;int16&#39;</span> <span class="ow">in</span> <span class="n">im_data</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">datatype</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">GDT_UInt16</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">datatype</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">GDT_Float32</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">im_data</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">im_bands</span><span class="p">,</span> <span class="n">im_height</span><span class="p">,</span> <span class="n">im_width</span> <span class="o">=</span> <span class="n">im_data</span><span class="o">.</span><span class="n">shape</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">im_bands</span><span class="p">,</span> <span class="p">(</span><span class="n">im_height</span><span class="p">,</span> <span class="n">im_width</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">im_data</span><span class="o">.</span><span class="n">shape</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">driver</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">GetDriverByName</span><span class="p">(</span><span class="s2">&#34;GTiff&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dataset</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">Create</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">im_width</span><span class="p">,</span> <span class="n">im_height</span><span class="p">,</span> <span class="n">im_bands</span><span class="p">,</span> <span class="n">datatype</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">dataset</span><span class="o">.</span><span class="n">SetGeoTransform</span><span class="p">(</span><span class="n">im_geotrans</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dataset</span><span class="o">.</span><span class="n">SetProjection</span><span class="p">(</span><span class="n">im_proj</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">im_bands</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">dataset</span><span class="o">.</span><span class="n">GetRasterBand</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">WriteArray</span><span class="p">(</span><span class="n">im_data</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">im_bands</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">dataset</span><span class="o">.</span><span class="n">GetRasterBand</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">WriteArray</span><span class="p">(</span><span class="n">im_data</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">del</span> <span class="n">dataset</span>
+</span></span></code></pre></div><p>通过二值化影像，取栅格转矢量polygon：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">PolygonizeTheRaster_bina</span><span class="p">(</span><span class="n">inputfile</span><span class="p">,</span><span class="n">outputfile</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dataset</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="n">inputfile</span><span class="p">,</span> <span class="n">gdal</span><span class="o">.</span><span class="n">GA_ReadOnly</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">srcband</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">GetRasterBand</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">im_proj</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">GetProjection</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">prj</span> <span class="o">=</span> <span class="n">osr</span><span class="o">.</span><span class="n">SpatialReference</span><span class="p">()</span> 
+</span></span><span class="line"><span class="cl">    <span class="n">prj</span><span class="o">.</span><span class="n">ImportFromWkt</span><span class="p">(</span><span class="n">im_proj</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">drv</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">GetDriverByName</span><span class="p">(</span><span class="s1">&#39;ESRI Shapefile&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dst_ds</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">CreateDataSource</span><span class="p">(</span><span class="n">outputfile</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dst_layername</span> <span class="o">=</span> <span class="s1">&#39;out&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dst_layer</span> <span class="o">=</span> <span class="n">dst_ds</span><span class="o">.</span><span class="n">CreateLayer</span><span class="p">(</span><span class="n">dst_layername</span><span class="p">,</span> <span class="n">srs</span><span class="o">=</span><span class="n">prj</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dst_fieldname</span> <span class="o">=</span> <span class="s1">&#39;DN&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">fd</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">FieldDefn</span><span class="p">(</span><span class="n">dst_fieldname</span><span class="p">,</span> <span class="n">ogr</span><span class="o">.</span><span class="n">OFTInteger</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dst_layer</span><span class="o">.</span><span class="n">CreateField</span><span class="p">(</span><span class="n">fd</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dst_field</span> <span class="o">=</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gdal</span><span class="o">.</span><span class="n">Polygonize</span><span class="p">(</span><span class="n">srcband</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dst_layer</span><span class="p">,</span> <span class="n">dst_field</span><span class="p">)</span> 
+</span></span></code></pre></div><p>通过选取shapefile polygon的&rsquo;DN&rsquo;值字段为1的feature，创建新shapefile，完成提取有效区域：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">SelectByAttribute</span><span class="p">(</span><span class="n">InShp</span><span class="p">,</span> <span class="n">outShp</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ds</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="n">InShp</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">GetLayer</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">driver</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">GetDriverByName</span><span class="p">(</span><span class="s2">&#34;ESRI Shapefile&#34;</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl">    <span class="n">ds_new</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">CreateDataSource</span><span class="p">(</span><span class="n">outShp</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl">    <span class="n">spatialref_new</span> <span class="o">=</span> <span class="n">osr</span><span class="o">.</span><span class="n">SpatialReference</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">spatialref_new</span><span class="o">.</span><span class="n">ImportFromEPSG</span><span class="p">(</span><span class="mi">4326</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">geomtype</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">wkbPolygon</span> 
+</span></span><span class="line"><span class="cl">    <span class="n">layer_new</span> <span class="o">=</span> <span class="n">ds_new</span><span class="o">.</span><span class="n">CreateLayer</span><span class="p">(</span><span class="n">outShp</span><span class="p">,</span> <span class="n">srs</span><span class="o">=</span><span class="n">spatialref_new</span><span class="p">,</span> <span class="n">geom_type</span><span class="o">=</span><span class="n">geomtype</span><span class="p">,)</span> 
+</span></span><span class="line"><span class="cl">    <span class="n">layer_new</span><span class="o">.</span><span class="n">CreateField</span><span class="p">(</span><span class="n">ogr</span><span class="o">.</span><span class="n">FieldDefn</span><span class="p">(</span><span class="s1">&#39;DN&#39;</span><span class="p">,</span> <span class="n">ogr</span><span class="o">.</span><span class="n">OFTInteger</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">    <span class="n">attriNames</span> <span class="o">=</span>  <span class="n">ogr</span><span class="o">.</span><span class="n">OFTInteger</span>
+</span></span><span class="line"><span class="cl">    <span class="n">features</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">GetFeatureCount</span><span class="p">()):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">feature</span> <span class="o">=</span> <span class="n">layer</span><span class="o">.</span><span class="n">GetFeature</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">geom_polygon</span> <span class="o">=</span> <span class="n">feature</span><span class="o">.</span><span class="n">GetGeometryRef</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="n">name</span> <span class="o">=</span> <span class="n">feature</span><span class="o">.</span><span class="n">GetField</span><span class="p">(</span><span class="s1">&#39;DN&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">feat</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">Feature</span><span class="p">(</span><span class="n">layer_new</span><span class="o">.</span><span class="n">GetLayerDefn</span><span class="p">())</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">attriNames</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">feat</span><span class="o">.</span><span class="n">SetGeometry</span><span class="p">(</span><span class="n">geom_polygon</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="n">feat</span><span class="o">.</span><span class="n">SetField</span><span class="p">(</span><span class="s1">&#39;DN&#39;</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="n">features</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">feat</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">features</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">layer_new</span><span class="o">.</span><span class="n">CreateFeature</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ds</span><span class="o">.</span><span class="n">Destroy</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ds_new</span><span class="o">.</span><span class="n">Destroy</span><span class="p">()</span>
+</span></span></code></pre></div><h3 id="求取两幅影像的共同区域">求取两幅影像的共同区域</h3>
+<p>这个就更简单了，其实放在矢量逻辑里就是求交，通过geopandas或者其他shp处理包都能轻易实现。但是geopandas是基于其他shp处理包的汇聚，理论上应该处理性能更好。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">get_intersect_shp</span><span class="p">(</span><span class="n">out_shp_ring1</span> <span class="p">,</span> <span class="n">out_shp_ring2</span><span class="p">,</span> <span class="n">outshp_intersect</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gdf_left</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">out_shp_ring1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gdf_right</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">out_shp_ring2</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gdf_intersect</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">overlay</span><span class="p">(</span><span class="n">gdf_left</span><span class="p">,</span><span class="n">gdf_right</span><span class="p">,</span><span class="s1">&#39;intersection&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gdf_intersect</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">outshp_intersect</span><span class="p">)</span>
+</span></span></code></pre></div><p>这里的两个输入，应该根据文章上节求影像有效范围后，作为输入的两个shp。</p>
+<h3 id="其他函数">其他函数</h3>
+<p>除了以上几个主要函数以外，还做了一些很鸡肋的函数，不过在这其中有些可能会对大家有启发，所以还是逐个介绍一下。</p>
+<p>裁剪就不用说了，基于gdal就能轻松实现：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-PYTHON" data-lang="PYTHON"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">clip_raster_from_intersect</span><span class="p">(</span><span class="n">input_main_raster</span><span class="p">,</span> <span class="n">input_shp</span><span class="p">,</span> <span class="n">output_raster</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">input_raster</span><span class="o">=</span><span class="n">gdal</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="n">input_main_raster</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ds</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">Warp</span><span class="p">(</span><span class="n">output_raster</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="n">input_raster</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="nb">format</span> <span class="o">=</span> <span class="s1">&#39;GTiff&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="n">cutlineDSName</span> <span class="o">=</span> <span class="n">input_shp</span><span class="p">,</span>    
+</span></span><span class="line"><span class="cl">                <span class="n">cutlineWhere</span><span class="o">=</span><span class="s2">&#34;FIELD = &#39;whatever&#39;&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="n">dstNodata</span> <span class="o">=</span> <span class="o">-</span><span class="mi">9999</span><span class="p">)</span>          
+</span></span><span class="line"><span class="cl">    <span class="n">ds</span><span class="o">=</span><span class="kc">None</span>           
+</span></span></code></pre></div><p>如果想拿到影像有效范围的四个角点，该怎么做呢。实际上通过上文求出有效区域的shp以后，利用shp的extend就可以轻松拿到角点坐标，这里给出角点函数</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-PYTHON" data-lang="PYTHON"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">get_extends</span><span class="p">(</span><span class="n">intersect_shp</span><span class="p">,</span> <span class="n">out_shp_point</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">inDriver</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">GetDriverByName</span><span class="p">(</span><span class="s2">&#34;ESRI Shapefile&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">inDataSource</span> <span class="o">=</span> <span class="n">inDriver</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="n">intersect_shp</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">inLayer</span> <span class="o">=</span> <span class="n">inDataSource</span><span class="o">.</span><span class="n">GetLayer</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">corners</span> <span class="o">=</span> <span class="n">inLayer</span><span class="o">.</span><span class="n">GetExtent</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">point1</span> <span class="o">=</span>  <span class="n">geometry</span><span class="o">.</span><span class="n">Point</span><span class="p">(</span><span class="n">corners</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span><span class="n">corners</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="n">point2</span> <span class="o">=</span>  <span class="n">geometry</span><span class="o">.</span><span class="n">Point</span><span class="p">(</span><span class="n">corners</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span><span class="n">corners</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="n">point3</span> <span class="o">=</span>  <span class="n">geometry</span><span class="o">.</span><span class="n">Point</span><span class="p">(</span><span class="n">corners</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">],</span><span class="n">corners</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="n">point4</span> <span class="o">=</span>  <span class="n">geometry</span><span class="o">.</span><span class="n">Point</span><span class="p">(</span><span class="n">corners</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span><span class="n">corners</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="n">pointshp</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">([</span><span class="n">point1</span><span class="p">,</span> <span class="n">point2</span><span class="p">,</span> <span class="n">point3</span><span class="p">,</span> <span class="n">point4</span><span class="p">],</span>               
+</span></span><span class="line"><span class="cl">                                <span class="n">crs</span><span class="o">=</span><span class="s1">&#39;EPSG:4326&#39;</span><span class="p">,</span>  <span class="c1"># 指定坐标系为WGS 1984</span>
+</span></span><span class="line"><span class="cl">                                <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;0&#39;</span><span class="p">,</span> <span class="s1">&#39;1&#39;</span><span class="p">]</span>  <span class="c1"># 相关的索引</span>
+</span></span><span class="line"><span class="cl">                                <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">pointshp</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">out_shp_point</span><span class="p">,</span><span class="n">driver</span><span class="o">=</span><span class="s1">&#39;ESRI Shapefile&#39;</span><span class="p">,</span><span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">inDataSource</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">    <span class="n">out_shp_point</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span></code></pre></div><p>这里其实可以写个字典，或者list迭代导入geometry，但是范围角点就四个，懒得写循环了🤣</p>
+<p>其实还有个ogr版本的简化，或者说平滑，原理是通过缓冲区构建缓冲线，完成的平滑曲线，但是这个在多特征中行不通，也就是会出现简化后的线叠合，在前文中有提到，这里也给出来做个参考，这个函数是别人写的，我就不做讨论了。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-PYTHON" data-lang="PYTHON"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">smoothing</span><span class="p">(</span><span class="n">inShp</span><span class="p">,</span> <span class="n">fname</span><span class="p">,</span> <span class="n">bdistance</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">    :param inShp: 输入的矢量路径
+</span></span></span><span class="line"><span class="cl"><span class="s2">    :param fname: 输出的矢量路径
+</span></span></span><span class="line"><span class="cl"><span class="s2">    :param bdistance: 缓冲区距离
+</span></span></span><span class="line"><span class="cl"><span class="s2">    :return:
+</span></span></span><span class="line"><span class="cl"><span class="s2">    &#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ogr</span><span class="o">.</span><span class="n">UseExceptions</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">in_ds</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="n">inShp</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">in_lyr</span> <span class="o">=</span> <span class="n">in_ds</span><span class="o">.</span><span class="n">GetLayer</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># 创建输出Buffer文件</span>
+</span></span><span class="line"><span class="cl">    <span class="n">driver</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">GetDriverByName</span><span class="p">(</span><span class="s1">&#39;ESRI Shapefile&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">Path</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">        <span class="n">driver</span><span class="o">.</span><span class="n">DeleteDataSource</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># 新建DataSource，Layer</span>
+</span></span><span class="line"><span class="cl">    <span class="n">out_ds</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">CreateDataSource</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">out_lyr</span> <span class="o">=</span> <span class="n">out_ds</span><span class="o">.</span><span class="n">CreateLayer</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="n">in_lyr</span><span class="o">.</span><span class="n">GetSpatialRef</span><span class="p">(),</span> <span class="n">ogr</span><span class="o">.</span><span class="n">wkbMultiLineString</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">def_feature</span> <span class="o">=</span> <span class="n">out_lyr</span><span class="o">.</span><span class="n">GetLayerDefn</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># 遍历原始的Shapefile文件给每个Geometry做Buffer操作</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">feature</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="o">.</span><span class="n">tqdm</span><span class="p">(</span><span class="n">in_lyr</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">geometry</span> <span class="o">=</span> <span class="n">feature</span><span class="o">.</span><span class="n">GetGeometryRef</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="n">buffer</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">Buffer</span><span class="p">(</span><span class="n">bdistance</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">Buffer</span><span class="p">(</span><span class="o">-</span><span class="n">bdistance</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">out_feature</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">Feature</span><span class="p">(</span><span class="n">def_feature</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">out_feature</span><span class="o">.</span><span class="n">SetGeometry</span><span class="p">(</span><span class="n">buffer</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">out_lyr</span><span class="o">.</span><span class="n">CreateFeature</span><span class="p">(</span><span class="n">out_feature</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">out_feature</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">    <span class="n">out_ds</span><span class="o">.</span><span class="n">FlushCache</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="k">del</span> <span class="n">in_ds</span><span class="p">,</span> <span class="n">out_ds</span>
+</span></span></code></pre></div><p>还有个逻辑求和，不过这个基本没啥用，对多特征且特征之间严格接触的矢量文件，使用它会导致全部特征融成了一个大的shp块，但是其中的wkt点全部都没了，是真正意义的融合，具体的实验shp文件截图我这忘记截了，有兴趣的读者可以自己实验看下。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">uni</span><span class="p">(</span><span class="n">shpPath</span><span class="p">,</span> <span class="n">fname</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;
+</span></span></span><span class="line"><span class="cl"><span class="s2">    :param shpPath: 输入的矢量路径
+</span></span></span><span class="line"><span class="cl"><span class="s2">    :param fname: 输出的矢量路径
+</span></span></span><span class="line"><span class="cl"><span class="s2">    :return: 
+</span></span></span><span class="line"><span class="cl"><span class="s2">    &#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">driver</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">GetDriverByName</span><span class="p">(</span><span class="s2">&#34;ESRI Shapefile&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dataSource</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="n">shpPath</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">layer</span> <span class="o">=</span> <span class="n">dataSource</span><span class="o">.</span><span class="n">GetLayer</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># 新建DataSource，Layer</span>
+</span></span><span class="line"><span class="cl">    <span class="n">out_ds</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">CreateDataSource</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">out_lyr</span> <span class="o">=</span> <span class="n">out_ds</span><span class="o">.</span><span class="n">CreateLayer</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="n">layer</span><span class="o">.</span><span class="n">GetSpatialRef</span><span class="p">(),</span> <span class="n">ogr</span><span class="o">.</span><span class="n">wkbLineStringZM</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">def_feature</span> <span class="o">=</span> <span class="n">out_lyr</span><span class="o">.</span><span class="n">GetLayerDefn</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># 遍历原始的Shapefile文件给每个Geometry做Buffer操作</span>
+</span></span><span class="line"><span class="cl">    <span class="n">current_union</span> <span class="o">=</span> <span class="n">layer</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">Clone</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;the length of layer:&#39;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">layer</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">feature</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="o">.</span><span class="n">tqdm</span><span class="p">(</span><span class="nb">enumerate</span><span class="p">(</span><span class="n">layer</span><span class="p">)):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">geometry</span> <span class="o">=</span> <span class="n">feature</span><span class="o">.</span><span class="n">GetGeometryRef</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">current_union</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">Clone</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="n">current_union</span> <span class="o">=</span> <span class="n">current_union</span><span class="o">.</span><span class="n">Union</span><span class="p">(</span><span class="n">geometry</span><span class="p">)</span><span class="o">.</span><span class="n">Clone</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">out_feature</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">Feature</span><span class="p">(</span><span class="n">def_feature</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="n">out_feature</span><span class="o">.</span><span class="n">SetGeometry</span><span class="p">(</span><span class="n">current_union</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="n">out_lyr</span><span class="o">.</span><span class="n">ResetReading</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">            <span class="n">out_lyr</span><span class="o">.</span><span class="n">CreateFeature</span><span class="p">(</span><span class="n">out_feature</span><span class="p">)</span>
+</span></span></code></pre></div><p>另外说一下，gdal有两个求和函数，一个是普通的<code>Union</code>，一个是级联<code>UnionCascaded</code>，不过两者间的区别我看不出有什么，实际上级联也是一位群友推荐我使用的，最后没有拿到理想结果，这里也给出级联使用的代码</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">dedup</span><span class="p">(</span><span class="n">geometries</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Return a geometry that is the union of all geometries.&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="ow">not</span> <span class="n">geometries</span><span class="p">:</span>  <span class="k">return</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">    <span class="n">multi</span>  <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">Geometry</span><span class="p">(</span><span class="n">ogr</span><span class="o">.</span><span class="n">wkbMultiPolygon</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">geometries</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">multi</span><span class="o">.</span><span class="n">AddGeometry</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">geometry</span><span class="p">())</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">multi</span><span class="o">.</span><span class="n">UnionCascaded</span><span class="p">()</span>
+</span></span></code></pre></div><p>其实上文的角点坐标我是用来确定有效区域的最远点的，为了实现这个目的，我前期还自己造了一个轮子，结果轮子不够严谨，可能在这幅影像能跑通，另一幅就不行，主要的思路是通过迭代四周的距离影像中心最远的行列，找到最近的有值点，以四个方向的初始有值点定义为可能最远点，然后通过求距离并判断实现最远两点求解。但是有的影像波段之间的有效点不一定符合我的判断定义，加上其他众多复杂的原因，这个函数就弃用了，不过这里放出来给读者，希望能给读者一些启发思路。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">get_start_end_points</span><span class="p">(</span><span class="n">in_raster</span><span class="p">,</span> <span class="n">out_shp_point</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ogr</span><span class="o">.</span><span class="n">RegisterAll</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dataset</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="n">in_raster</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">geocd</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">GetGeoTransform</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">row</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">RasterXSize</span> <span class="c1">#hang</span>
+</span></span><span class="line"><span class="cl">    <span class="n">line</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">RasterYSize</span> <span class="c1">#lie</span>
+</span></span><span class="line"><span class="cl">    <span class="n">band1</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">GetRasterBand</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">im_datas1</span> <span class="o">=</span> <span class="n">band1</span><span class="o">.</span><span class="n">ReadAsArray</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">line</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">im_datas1</span> <span class="o">=</span> <span class="n">im_datas1</span><span class="o">.</span><span class="n">transpose</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">im_datas1</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="n">i</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span> 
+</span></span><span class="line"><span class="cl">            <span class="n">lefttopx</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> 
+</span></span><span class="line"><span class="cl">            <span class="n">lefttopy</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">            <span class="nb">print</span><span class="p">(</span><span class="n">im_datas1</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="n">i</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span>
+</span></span><span class="line"><span class="cl">        <span class="k">elif</span> <span class="n">im_datas1</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="n">i</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span> 
+</span></span><span class="line"><span class="cl">            <span class="n">lefttopx</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">*</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> 
+</span></span><span class="line"><span class="cl">            <span class="n">lefttopy</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">            <span class="nb">print</span><span class="p">(</span><span class="n">im_datas1</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="n">i</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">im_datas1</span><span class="p">[</span><span class="n">row</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">i</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">rightdownx</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">row</span> <span class="o">*</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> 
+</span></span><span class="line"><span class="cl">            <span class="n">rightdowny</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">            <span class="nb">print</span><span class="p">(</span><span class="n">im_datas1</span><span class="p">[</span><span class="n">row</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">i</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span>
+</span></span><span class="line"><span class="cl">        <span class="k">elif</span> <span class="n">im_datas1</span><span class="p">[</span><span class="n">row</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="n">i</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">rightdownx</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">row</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> 
+</span></span><span class="line"><span class="cl">            <span class="n">rightdowny</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">            <span class="nb">print</span><span class="p">(</span><span class="n">im_datas1</span><span class="p">[</span><span class="n">row</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="n">i</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">line</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">im_datas1</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span> 
+</span></span><span class="line"><span class="cl">            <span class="n">leftdownx</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">            <span class="n">leftdowny</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> 
+</span></span><span class="line"><span class="cl">            <span class="nb">print</span><span class="p">(</span><span class="n">im_datas1</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span>
+</span></span><span class="line"><span class="cl">        <span class="k">elif</span> <span class="n">im_datas1</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span> 
+</span></span><span class="line"><span class="cl">            <span class="n">leftdownx</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">            <span class="n">leftdowny</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">*</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">            <span class="nb">print</span><span class="p">(</span><span class="n">im_datas1</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">line</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">im_datas1</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">line</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">righttopx</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>   
+</span></span><span class="line"><span class="cl">            <span class="n">righttopy</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="n">line</span> <span class="o">*</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">            <span class="nb">print</span><span class="p">(</span><span class="n">im_datas1</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">line</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span>
+</span></span><span class="line"><span class="cl">        <span class="k">elif</span> <span class="n">im_datas1</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">line</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">righttopx</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>   
+</span></span><span class="line"><span class="cl">            <span class="n">righttopy</span> <span class="o">=</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">line</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">geocd</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">            <span class="nb">print</span><span class="p">(</span><span class="n">im_datas1</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">line</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span>  <span class="n">row</span> <span class="o">&lt;=</span> <span class="n">line</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">start</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">Point</span><span class="p">(</span><span class="n">leftdownx</span><span class="p">,</span> <span class="n">leftdowny</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">end</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">Point</span><span class="p">(</span><span class="n">righttopx</span><span class="p">,</span> <span class="n">righttopy</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">start</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">Point</span><span class="p">(</span><span class="n">lefttopx</span><span class="p">,</span> <span class="n">lefttopy</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">end</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">Point</span><span class="p">(</span><span class="n">rightdownx</span><span class="p">,</span> <span class="n">rightdowny</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">pointshp</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoSeries</span><span class="p">([</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">],</span>               
+</span></span><span class="line"><span class="cl">                            <span class="n">crs</span><span class="o">=</span><span class="s1">&#39;EPSG:4326&#39;</span><span class="p">,</span>  <span class="c1"># 指定坐标系为WGS 1984</span>
+</span></span><span class="line"><span class="cl">                            <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;0&#39;</span><span class="p">,</span> <span class="s1">&#39;1&#39;</span><span class="p">]</span>  <span class="c1"># 相关的索引</span>
+</span></span><span class="line"><span class="cl">                            <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">pointshp</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">out_shp_point</span><span class="p">,</span><span class="n">driver</span><span class="o">=</span><span class="s1">&#39;ESRI Shapefile&#39;</span><span class="p">,</span><span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">del</span> <span class="n">dataset</span>
+</span></span></code></pre></div><p>不过这个函数写出来被弃用，也给了我一次深刻教训——能不造轮子就不造，这真的要牢记。</p>
+<h3 id="后记">后记</h3>
+<p>很大的教训还是，拒绝造轮。然后就是geopandas真的强，以前很少用到，但是这次使用给了我很深刻的印象，果然站在巨人肩膀上，看的还是远。其实中间还发现了一些深入原理层的shapefile polyline简化算法，但是作为工程实现来将，稳定性还是排在我使用的第一位，geopandas的稳定性自然不用说。其他的，留在以后文章中写吧</p>
+          
+
+
+      </article>
+
+      
+        <ul class="post-pager blog-post-pager">
+          
+            <li class="pager-prev">
+              <a href="https://jerryc2009.github.io/post/%E5%BC%80%E5%8F%91%E9%83%A8%E7%BD%B2/" data-bs-toggle="tooltip" data-bs-placement="top" title="我的开发环境部署">&larr; 前一篇</a>
+            </li>
+          
+          
+            <li class="pager-next">
+              <a href="https://jerryc2009.github.io/post/geobia/" data-bs-toggle="tooltip" data-bs-placement="top" title="GEOBIA：python实现遥感面向对象分类">后一篇 &rarr;</a>
+            </li>
+          
+        </ul>
+      
+
+
+      
+
+    </div>
+  </div>
+</div>
+
+    
+      
+<footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <ul class="list-inline text-center footer-links">
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="mailto:jerrychoices1998@gmail.com" title="Email me" aria-label="Email me">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fas fa-envelope fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+            
+              Quill Joins Stars
+            
+            &nbsp;&bull;&nbsp;
+          
+          &copy;
+          
+            2023
+          
+
+          
+            &nbsp;&bull;&nbsp;
+          
+          
+            <a href="https://jerryc2009.github.io/">Quill Joins Stars</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          由 <a href="https://gohugo.io">Hugo v0.146.7</a> 强力驱动 &nbsp;&bull;&nbsp; 主题 <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> 移植自 <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+      
+
+      <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="https://jerryc2009.github.io/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="https://jerryc2009.github.io/js/load-photoswipe.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>

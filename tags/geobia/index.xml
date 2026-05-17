@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>GEOBIA on Quill Joins Stars</title>
+    <link>https://jerryc2009.github.io/tags/geobia/</link>
+    <description>Recent content in GEOBIA on Quill Joins Stars</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>jerrychoices1998@gmail.com (Quill Joins Stars)</managingEditor>
+    <webMaster>jerrychoices1998@gmail.com (Quill Joins Stars)</webMaster>
+    <lastBuildDate>Mon, 05 Dec 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jerryc2009.github.io/tags/geobia/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>python实现遥感图像镶嵌线生成</title>
+      <link>https://jerryc2009.github.io/post/seamlessmosaic/</link>
+      <pubDate>Mon, 05 Dec 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/seamlessmosaic/</guid>
+      <description>&lt;h2 id=&#34;前言&#34;&gt;前言&lt;/h2&gt;&#xA;&lt;p&gt;镶嵌线其实就是cv领域的拼缝，做遥感图像拼接的时候为了让拼接处过渡自然一些，就需要拼接处的线呈现蜿蜒曲折的状态，有些需求还需要镶嵌线避开房屋，走地势线等等。镶嵌线的算法，在&lt;code&gt;ENVI&lt;/code&gt;中的&lt;code&gt;auto generate seamlines&lt;/code&gt;可以很直观的看到生成。但是ENVI中生成的镶嵌线非常直，直接穿过一些明显的曲线纹理，这让拼接的影像留下很明显的拼接痕迹。此次算法的实现，主要是解决这个拼接线直的问题。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>skimage进行超像素分割创建兴趣区的方法</title>
+      <link>https://jerryc2009.github.io/post/geobiamask/</link>
+      <pubDate>Thu, 03 Nov 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/geobiamask/</guid>
+      <description>&lt;p&gt;前段时间写了一篇&lt;a href=&#34;https://jerrychoices.cn/p/geobia/&#34;&gt;遥感影像面向对象分类的python实现&lt;/a&gt;，意外收到了读者发来的邮件，问我能不能直接按照选定的研究区进行分割，办法肯定比困难多，其实我也早就有想法做这个的实现，方法很简单，在skimage包里就有集成，所以这里简单介绍一下。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>GEOBIA：python实现遥感面向对象分类</title>
+      <link>https://jerryc2009.github.io/post/geobia/</link>
+      <pubDate>Fri, 05 Aug 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/geobia/</guid>
+      <description>&lt;p&gt;易康（&lt;em&gt;eCognition&lt;/em&gt;）软件，熟悉遥感面向对象分类的朋友想必都不会陌生，德国几位老工程师开发出来的一个面向对象分类的非常牛的软件，可以用于医学和遥感等多光谱影像的面向对象分类。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

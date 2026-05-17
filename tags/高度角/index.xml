@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>高度角 on Quill Joins Stars</title>
+    <link>https://jerryc2009.github.io/tags/%E9%AB%98%E5%BA%A6%E8%A7%92/</link>
+    <description>Recent content in 高度角 on Quill Joins Stars</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>jerrychoices1998@gmail.com (Quill Joins Stars)</managingEditor>
+    <webMaster>jerrychoices1998@gmail.com (Quill Joins Stars)</webMaster>
+    <lastBuildDate>Sat, 30 Apr 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jerryc2009.github.io/tags/%E9%AB%98%E5%BA%A6%E8%A7%92/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Python计算Landsat8每个像素的太阳和传感器方位角和天顶角</title>
+      <link>https://jerryc2009.github.io/post/%E4%BC%A0%E6%84%9F%E5%99%A8%E5%A7%BF%E6%80%81/</link>
+      <pubDate>Sat, 30 Apr 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/%E4%BC%A0%E6%84%9F%E5%99%A8%E5%A7%BF%E6%80%81/</guid>
+      <description>&lt;p&gt;经历了从Hexo迁移到hugo的庞大工程以后，发现一直以来都在整框架配置，没有把文章落到实处，因此现在把一直囤积的内容先写了。本文介绍基于python-l8-angles生成Landsat系列数据太阳高度角等姿态的逐像元数据，最终基于该包生成遥感器姿态的栅格图像。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,579 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-cn" itemscope itemtype="http://schema.org/WebPage" data-theme="light">
+  <head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+ 
+
+
+    <title>Python批量计算Landsat NDVI并输出tiff</title>
+
+  <meta name="description" content="利用rasterio包单独完成Landsat数据的NDVI、FPAR、Cal等植物生物物理参数批量计算.">
+  <meta name="author" content="Quill Joins Stars"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/#website",
+  "@type": "WebSite",
+  "name": "Quill Joins Stars",
+  "url": "https://jerryc2009.github.io/"
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/#organization",
+  "@type": "Organization",
+  "name": "Quill Joins Stars",
+  "url": "https://jerryc2009.github.io/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/post/%E6%A4%8D%E8%A2%AB%E6%8C%87%E6%95%B0/",
+  "@type": "WebPage",
+  "breadcrumb": {
+    "@id": "https://jerryc2009.github.io/post/%E6%A4%8D%E8%A2%AB%E6%8C%87%E6%95%B0/#breadcrumb"
+  },
+  "name": "Python批量计算Landsat NDVI并输出tiff",
+  "url": "https://jerryc2009.github.io/post/%E6%A4%8D%E8%A2%AB%E6%8C%87%E6%95%B0/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/post/%E6%A4%8D%E8%A2%AB%E6%8C%87%E6%95%B0/#breadcrumb",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "item": "https://jerryc2009.github.io/",
+      "name": "Home",
+      "position": 1
+    },
+    {
+      "@type": "ListItem",
+      "item": "https://jerryc2009.github.io/post/",
+      "name": "Posts",
+      "position": 2
+    },
+    {
+      "@type": "ListItem",
+      "item": "https://jerryc2009.github.io/post/%E6%A4%8D%E8%A2%AB%E6%8C%87%E6%95%B0/",
+      "name": "Python批量计算Landsat NDVI并输出tiff",
+      "position": 3
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/post/%E6%A4%8D%E8%A2%AB%E6%8C%87%E6%95%B0/#article",
+  "@type": "Article",
+  "author": {
+    "@id": "https://jerryc2009.github.io/#author",
+    "name": "Quill Joins Stars",
+    "url": "https://jerryc2009.github.io/"
+  },
+  "dateCreated": "2022-05-29T00:00:00+00:00",
+  "dateModified": "2022-05-29T00:00:00+00:00",
+  "datePublished": "2022-05-29T00:00:00+00:00",
+  "description": "利用rasterio包单独完成Landsat数据的NDVI、FPAR、Cal等植物生物物理参数批量计算.",
+  "headline": "Python批量计算Landsat NDVI并输出tiff",
+  "image": "https://jerryc2009.github.io/img/avatar-icon.png",
+  "inLanguage": "zh-cn",
+  "isPartOf": {
+    "@id": "https://jerryc2009.github.io/post/%E6%A4%8D%E8%A2%AB%E6%8C%87%E6%95%B0/"
+  },
+  "keywords": [
+    "Rasterio",
+    "植被指数",
+    "Landsat"
+  ],
+  "mainEntityOfPage": {
+    "@id": "https://jerryc2009.github.io/post/%E6%A4%8D%E8%A2%AB%E6%8C%87%E6%95%B0/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "logo": {
+      "@type": "ImageObject",
+      "height": 60,
+      "url": "https://jerryc2009.github.io/img/avatar-icon.png",
+      "width": 60
+    },
+    "name": "Quill Joins Stars"
+  },
+  "wordCount": 532
+}
+</script>
+
+
+<meta property="og:url" content="https://jerryc2009.github.io/post/%E6%A4%8D%E8%A2%AB%E6%8C%87%E6%95%B0/">
+  <meta property="og:site_name" content="Quill Joins Stars">
+  <meta property="og:title" content="Python批量计算Landsat NDVI并输出tiff">
+  <meta property="og:description" content="利用rasterio包单独完成Landsat数据的NDVI、FPAR、Cal等植物生物物理参数批量计算.">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2022-05-29T00:00:00+00:00">
+    <meta property="article:modified_time" content="2022-05-29T00:00:00+00:00">
+    <meta property="article:tag" content="Rasterio">
+    <meta property="article:tag" content="植被指数">
+    <meta property="article:tag" content="Landsat">
+
+  <meta name="twitter:title" content="Python批量计算Landsat NDVI并输出tiff" />
+  <meta name="twitter:description" content="利用rasterio包单独完成Landsat数据的NDVI、FPAR、Cal等植物生物物理参数批量计算.">
+  <meta name="twitter:image" content="https://jerryc2009.github.io/img/avatar-icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href='https://jerryc2009.github.io/img/favicon.ico' rel='icon' type='image/x-icon'/>
+  <meta name="generator" content="Hugo 0.146.7">
+  <link rel="alternate" href="https://jerryc2009.github.io/index.xml" type="application/rss+xml" title="Quill Joins Stars"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"><link rel="stylesheet" href="https://jerryc2009.github.io/css/main.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="https://jerryc2009.github.io/css/syntax.css" /><link rel="stylesheet" href="https://jerryc2009.github.io/css/codeblock.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="https://jerryc2009.github.io/">Quill Joins Stars</a>
+    <div class="d-flex align-items-center">
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="切换导航">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="navbar-nav ms-auto">
+        
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="about" href="/page/about/">about</a>
+            </li>
+          
+        
+
+          
+
+        
+      </ul>
+      
+
+
+    </div>
+
+    
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="Quill Joins Stars" href="https://jerryc2009.github.io/">
+              <img class="avatar-img" src="https://jerryc2009.github.io/img/avatar-icon.png" alt="Quill Joins Stars" />
+             
+            </a>
+          </div>
+        </div>
+      
+    
+
+  </div>
+</nav>
+
+
+
+
+
+    
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="post-heading">
+              
+              
+                <h1>Python批量计算Landsat NDVI并输出tiff</h1>
+              
+              
+              
+              
+
+
+              
+                <span class="post-meta">
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;发表于 May 29, 2022
+  
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;532&nbsp;个字
+  
+  
+  
+</span>
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+
+
+  </header>
+
+
+    
+  <div class="container" role="main">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <article role="main" class="blog-post">
+          
+
+          
+
+
+          <h2 id="rasterio包介绍与安装">Rasterio包介绍与安装</h2>
+<p>Rasterio包能够读取和写入GeoTIFF和其他格式，并返回 Numpy N 维数组或 GeoJSON 地理json，是一个基于GDAL开发的强大的栅格数据处理python包。</p>
+<p>Anaconda安装该包仅使用一行命令即可：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">conda</span> <span class="n">install</span> <span class="n">rasterio</span>
+</span></span></code></pre></div><p>如果上面命令安装报错的话，可以试一下以下任意一行conda官方频道安装：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">conda</span> <span class="n">install</span> <span class="o">-</span><span class="n">c</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span> <span class="n">rasterio</span>
+</span></span><span class="line"><span class="cl"><span class="n">conda</span> <span class="n">install</span> <span class="o">-</span><span class="n">c</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span><span class="o">/</span><span class="n">label</span><span class="o">/</span><span class="n">cf202003</span> <span class="n">rasterio</span>
+</span></span><span class="line"><span class="cl"><span class="n">conda</span> <span class="n">install</span> <span class="o">-</span><span class="n">c</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span><span class="o">/</span><span class="n">label</span><span class="o">/</span><span class="n">dev</span> <span class="n">rasterio</span>
+</span></span><span class="line"><span class="cl"><span class="n">conda</span> <span class="n">install</span> <span class="o">-</span><span class="n">c</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span><span class="o">/</span><span class="n">label</span><span class="o">/</span><span class="n">broken</span> <span class="n">rasterio</span>
+</span></span><span class="line"><span class="cl"><span class="n">conda</span> <span class="n">install</span> <span class="o">-</span><span class="n">c</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span><span class="o">/</span><span class="n">label</span><span class="o">/</span><span class="n">rasterio_dev</span> <span class="n">rasterio</span>
+</span></span><span class="line"><span class="cl"><span class="n">conda</span> <span class="n">install</span> <span class="o">-</span><span class="n">c</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span><span class="o">/</span><span class="n">label</span><span class="o">/</span><span class="n">cf201901</span> <span class="n">rasterio</span>
+</span></span></code></pre></div><p>其他使用可以查看官方<a href="https://rasterio.readthedocs.io/en/latest/index.html">DOCS</a></p>
+<h2 id="计算ndvi代码">计算NDVI代码</h2>
+<p>首先导入所需要的包</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">rasterio</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">rasterio</span> <span class="kn">import</span> <span class="n">plot</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">os</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">rasterio</span> <span class="kn">import</span> <span class="n">transform</span>
+</span></span></code></pre></div><p>将Landsat数据预处理完成后，放在同一个文件夹下，由于本人是利用Python进行的批量辐射定标和6s大气校正，因此得到的输出只有geotiff单幅影像，将其全部放在同一文件夹后，得到的待计算数据如下所视。</p>
+<p>解析每个文件夹下，所需要的波段文件，其中计算植物物理参数的波段总共需要B4，B5，B3三个波段。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">filepath</span> <span class="o">=</span> <span class="s2">&#34;D:/Data/Landsat_8_retry_cal_6s&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">productIOs</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">pathlist</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">filepath</span><span class="p">)</span> <span class="c1">#遍历整个文件夹下文件夹的名字  并返回一个列表</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#print(pathlist)</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">pathlist</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">product_path</span> <span class="o">=</span> <span class="n">filepath</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>  
+</span></span><span class="line"><span class="cl">    <span class="n">product_list</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">product_path</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">product</span> <span class="ow">in</span> <span class="n">product_list</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">productIOs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">product</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&#34;.&#34;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">productIO</span> <span class="ow">in</span> <span class="n">productIOs</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">productIO</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span><span class="o">==</span><span class="s1">&#39;B4&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">band4path</span> <span class="o">=</span> <span class="n">product_path</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">productIO</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;.TIF&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">productIO</span> <span class="ow">in</span> <span class="n">productIOs</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">productIO</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span><span class="o">==</span><span class="s1">&#39;B5&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">band5path</span> <span class="o">=</span> <span class="n">product_path</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">productIO</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;.TIF&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">productIO</span> <span class="ow">in</span> <span class="n">productIOs</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">productIO</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span><span class="o">==</span><span class="s1">&#39;B3&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">band3path</span> <span class="o">=</span> <span class="n">product_path</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">productIO</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;.TIF&#39;</span>   
+</span></span><span class="line"><span class="cl">    <span class="n">band4</span> <span class="o">=</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">band4path</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">band5</span> <span class="o">=</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">band5path</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">band3</span> <span class="o">=</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">band3path</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">red</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;float64&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">nir</span> <span class="o">=</span> <span class="n">band5</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;float64&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">green</span> <span class="o">=</span> <span class="n">band3</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;float64&#39;</span><span class="p">)</span>
+</span></span></code></pre></div><p>以上将三个波段读入numpy array数组以后，直接利用python 数学表达式计算各个植被指数即可，代码如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1">#植被指数计算</span>
+</span></span><span class="line"><span class="cl"><span class="n">ndvi</span> <span class="o">=</span><span class="p">(</span> <span class="n">nir</span> <span class="o">-</span> <span class="n">red</span> <span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">nir</span><span class="o">+</span><span class="n">red</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">fapar</span> <span class="o">=</span> <span class="mf">107.5</span><span class="o">*</span><span class="n">ndvi</span> <span class="o">-</span> <span class="mf">8.0</span>
+</span></span><span class="line"><span class="cl"><span class="n">lai</span> <span class="o">=</span> <span class="mi">5</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">ndvi</span><span class="p">)</span><span class="o">+</span> <span class="mf">4.22</span>
+</span></span><span class="line"><span class="cl"><span class="n">ci</span> <span class="o">=</span> <span class="n">nir</span><span class="o">/</span><span class="n">green</span> <span class="o">-</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="n">ccc</span> <span class="o">=</span> <span class="n">ci</span><span class="o">*</span><span class="mf">0.89</span><span class="o">+</span><span class="mf">7.47</span>
+</span></span></code></pre></div><p>最后是批量输出。将5种计算结果分别输出到指定文件夹，并保存为geotiff格式。实际上几种植被指数的输出写法都一致，只是重复了几遍，有时间会改成函数形式，直接调用即可。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1">#ndvi</span>
+</span></span><span class="line"><span class="cl"><span class="n">ndvi_output_path</span> <span class="o">=</span> <span class="s2">&#34;D:/Data/NDVI_files&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">output_ndvi</span> <span class="o">=</span> <span class="n">ndvi_output_path</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;_ndvi&#39;</span> <span class="o">+</span><span class="s1">&#39;.TIF&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="n">ndviImage</span> <span class="o">=</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">output_ndvi</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">,</span><span class="n">driver</span><span class="o">=</span><span class="s1">&#39;Gtiff&#39;</span><span class="p">,</span><span class="n">width</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">width</span><span class="p">,</span><span class="n">height</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>\
+</span></span><span class="line"><span class="cl">    <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">crs</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">crs</span><span class="p">,</span><span class="n">transform</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">transform</span><span class="p">,</span><span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float64&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">ndviImage</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">ndvi</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">ndviImage</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#FAPAR</span>
+</span></span><span class="line"><span class="cl"><span class="n">fapar_output_path</span> <span class="o">=</span> <span class="s2">&#34;D:/Data/FAPAR_files&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">output_fapar</span> <span class="o">=</span> <span class="n">fapar_output_path</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;_fapar&#39;</span> <span class="o">+</span><span class="s1">&#39;.TIF&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="n">faparImage</span> <span class="o">=</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">output_fapar</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">,</span><span class="n">driver</span><span class="o">=</span><span class="s1">&#39;Gtiff&#39;</span><span class="p">,</span><span class="n">width</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">width</span><span class="p">,</span><span class="n">height</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>\
+</span></span><span class="line"><span class="cl">    <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">crs</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">crs</span><span class="p">,</span><span class="n">transform</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">transform</span><span class="p">,</span><span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float64&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">faparImage</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fapar</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">faparImage</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#LAI</span>
+</span></span><span class="line"><span class="cl"><span class="n">LAI_output_path</span> <span class="o">=</span> <span class="s2">&#34;D:/Data/LAI_files&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">output_LAI</span> <span class="o">=</span> <span class="n">LAI_output_path</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;_LAI&#39;</span> <span class="o">+</span><span class="s1">&#39;.TIF&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="n">LAIImage</span> <span class="o">=</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">output_LAI</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">,</span><span class="n">driver</span><span class="o">=</span><span class="s1">&#39;Gtiff&#39;</span><span class="p">,</span><span class="n">width</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">width</span><span class="p">,</span><span class="n">height</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>\
+</span></span><span class="line"><span class="cl">    <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">crs</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">crs</span><span class="p">,</span><span class="n">transform</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">transform</span><span class="p">,</span><span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float64&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">LAIImage</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">lai</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">LAIImage</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#CCC</span>
+</span></span><span class="line"><span class="cl"><span class="n">CCC_output_path</span> <span class="o">=</span> <span class="s2">&#34;D:/Data/CCC_files&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">output_CCC</span> <span class="o">=</span> <span class="n">CCC_output_path</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>  <span class="o">+</span><span class="s1">&#39;.TIF&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="n">CCCImage</span> <span class="o">=</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">output_CCC</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">,</span><span class="n">driver</span><span class="o">=</span><span class="s1">&#39;Gtiff&#39;</span><span class="p">,</span><span class="n">width</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">width</span><span class="p">,</span><span class="n">height</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">height</span><span class="p">,</span><span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">crs</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">crs</span><span class="p">,</span><span class="n">transform</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">transform</span><span class="p">,</span><span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float64&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">CCCImage</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">ccc</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">CCCImage</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></span></code></pre></div><h2 id="完整代码">完整代码</h2>
+<p>这里给出完整代码工程，很久之前写的了，有些地方完全可以封装为函数，但是当时没有这种意识，当作学习记录吧。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1">#LC8计算ndvi正式版</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">rasterio</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">rasterio</span> <span class="kn">import</span> <span class="n">plot</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">os</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">rasterio</span> <span class="kn">import</span> <span class="n">transform</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">filepath</span> <span class="o">=</span> <span class="s2">&#34;D:/Data/Landsat_8_retry_cal_6s&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">productIOs</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">pathlist</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">filepath</span><span class="p">)</span> <span class="c1">#遍历整个文件夹下文件夹的名字  并返回一个列表</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#print(pathlist)</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">pathlist</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">product_path</span> <span class="o">=</span> <span class="n">filepath</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>  
+</span></span><span class="line"><span class="cl">    <span class="n">product_list</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">product_path</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">product</span> <span class="ow">in</span> <span class="n">product_list</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">productIOs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">product</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&#34;.&#34;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">productIO</span> <span class="ow">in</span> <span class="n">productIOs</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">productIO</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span><span class="o">==</span><span class="s1">&#39;B4&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">band4path</span> <span class="o">=</span> <span class="n">product_path</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">productIO</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;.TIF&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">productIO</span> <span class="ow">in</span> <span class="n">productIOs</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">productIO</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span><span class="o">==</span><span class="s1">&#39;B5&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">band5path</span> <span class="o">=</span> <span class="n">product_path</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">productIO</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;.TIF&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">productIO</span> <span class="ow">in</span> <span class="n">productIOs</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">productIO</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span><span class="o">==</span><span class="s1">&#39;B3&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">band3path</span> <span class="o">=</span> <span class="n">product_path</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">productIO</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;.TIF&#39;</span>   
+</span></span><span class="line"><span class="cl">    <span class="n">band4</span> <span class="o">=</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">band4path</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">band5</span> <span class="o">=</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">band5path</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">band3</span> <span class="o">=</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">band3path</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">red</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;float64&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">nir</span> <span class="o">=</span> <span class="n">band5</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;float64&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">green</span> <span class="o">=</span> <span class="n">band3</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;float64&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">#植被生理参数</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ndvi</span> <span class="o">=</span><span class="p">(</span> <span class="n">nir</span> <span class="o">-</span> <span class="n">red</span> <span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">nir</span><span class="o">+</span><span class="n">red</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">fapar</span> <span class="o">=</span> <span class="mf">107.5</span><span class="o">*</span><span class="n">ndvi</span> <span class="o">-</span> <span class="mf">8.0</span>
+</span></span><span class="line"><span class="cl">    <span class="n">lai</span> <span class="o">=</span> <span class="mi">5</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">ndvi</span><span class="p">)</span><span class="o">+</span> <span class="mf">4.22</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ci</span> <span class="o">=</span> <span class="n">nir</span><span class="o">/</span><span class="n">green</span> <span class="o">-</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ccc</span> <span class="o">=</span> <span class="n">ci</span><span class="o">*</span><span class="mf">0.89</span><span class="o">+</span><span class="mf">7.47</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">#ndvi</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ndvi_output_path</span> <span class="o">=</span> <span class="s2">&#34;D:/Data/NDVI_files&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">output_ndvi</span> <span class="o">=</span> <span class="n">ndvi_output_path</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;_ndvi&#39;</span> <span class="o">+</span><span class="s1">&#39;.TIF&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ndviImage</span> <span class="o">=</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">output_ndvi</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">,</span><span class="n">driver</span><span class="o">=</span><span class="s1">&#39;Gtiff&#39;</span><span class="p">,</span><span class="n">width</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">width</span><span class="p">,</span><span class="n">height</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>\
+</span></span><span class="line"><span class="cl">        <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">crs</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">crs</span><span class="p">,</span><span class="n">transform</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">transform</span><span class="p">,</span><span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float64&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ndviImage</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">ndvi</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ndviImage</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">#FAPAR</span>
+</span></span><span class="line"><span class="cl">    <span class="n">fapar_output_path</span> <span class="o">=</span> <span class="s2">&#34;D:/Data/FAPAR_files&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">output_fapar</span> <span class="o">=</span> <span class="n">fapar_output_path</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;_fapar&#39;</span> <span class="o">+</span><span class="s1">&#39;.TIF&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">faparImage</span> <span class="o">=</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">output_fapar</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">,</span><span class="n">driver</span><span class="o">=</span><span class="s1">&#39;Gtiff&#39;</span><span class="p">,</span><span class="n">width</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">width</span><span class="p">,</span><span class="n">height</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>\
+</span></span><span class="line"><span class="cl">        <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">crs</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">crs</span><span class="p">,</span><span class="n">transform</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">transform</span><span class="p">,</span><span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float64&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">faparImage</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fapar</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">faparImage</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">#LAI</span>
+</span></span><span class="line"><span class="cl">    <span class="n">LAI_output_path</span> <span class="o">=</span> <span class="s2">&#34;D:/Data/LAI_files&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">output_LAI</span> <span class="o">=</span> <span class="n">LAI_output_path</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;_LAI&#39;</span> <span class="o">+</span><span class="s1">&#39;.TIF&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">LAIImage</span> <span class="o">=</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">output_LAI</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">,</span><span class="n">driver</span><span class="o">=</span><span class="s1">&#39;Gtiff&#39;</span><span class="p">,</span><span class="n">width</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">width</span><span class="p">,</span><span class="n">height</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>\
+</span></span><span class="line"><span class="cl">        <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">crs</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">crs</span><span class="p">,</span><span class="n">transform</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">transform</span><span class="p">,</span><span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float64&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">LAIImage</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">lai</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">LAIImage</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">#CCC</span>
+</span></span><span class="line"><span class="cl">    <span class="n">CCC_output_path</span> <span class="o">=</span> <span class="s2">&#34;D:/Data/CCC_files&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">output_CCC</span> <span class="o">=</span> <span class="n">CCC_output_path</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>  <span class="o">+</span><span class="s1">&#39;.TIF&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">CCCImage</span> <span class="o">=</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">output_CCC</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">,</span><span class="n">driver</span><span class="o">=</span><span class="s1">&#39;Gtiff&#39;</span><span class="p">,</span><span class="n">width</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">width</span><span class="p">,</span><span class="n">height</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">height</span><span class="p">,</span><span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">crs</span> <span class="o">=</span> <span class="n">band4</span><span class="o">.</span><span class="n">crs</span><span class="p">,</span><span class="n">transform</span><span class="o">=</span><span class="n">band4</span><span class="o">.</span><span class="n">transform</span><span class="p">,</span><span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float64&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">CCCImage</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">ccc</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">CCCImage</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></span></code></pre></div><h2 id="附录">附录</h2>
+<p>参考文章：</p>
+<ol>
+<li><a href="https://rasterio.readthedocs.io/en/latest/index.html">Rasterio: access to geospatial raster data</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/278206958">python 栅格处理利器之Rasterio&mdash;&mdash;郭晓隐</a></li>
+<li><a href="https://step.esa.int/docs/extra/ATBD_S2ToolBox_L2B_V1.1.pdf">S2ToolBox Level 2 products:LAI, FAPAR, FCOVER</a></li>
+</ol>
+          
+
+
+      </article>
+
+      
+        <ul class="post-pager blog-post-pager">
+          
+            <li class="pager-prev">
+              <a href="https://jerryc2009.github.io/post/%E4%BC%A0%E6%84%9F%E5%99%A8%E5%A7%BF%E6%80%81/" data-bs-toggle="tooltip" data-bs-placement="top" title="Python计算Landsat8每个像素的太阳和传感器方位角和天顶角">&larr; 前一篇</a>
+            </li>
+          
+          
+            <li class="pager-next">
+              <a href="https://jerryc2009.github.io/post/2022-06-01-gdal%E6%8F%90%E5%8F%96%E5%A4%9A%E7%9F%A2%E9%87%8F%E7%82%B9%E5%8D%B7%E7%A7%AF%E6%A0%B8%E7%9A%84%E6%A0%85%E6%A0%BC%E5%92%8C%E7%9F%A2%E9%87%8F/" data-bs-toggle="tooltip" data-bs-placement="top" title="GDAL提取多矢量点卷积核的栅格和矢量">后一篇 &rarr;</a>
+            </li>
+          
+        </ul>
+      
+
+
+      
+
+    </div>
+  </div>
+</div>
+
+    
+      
+<footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <ul class="list-inline text-center footer-links">
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="mailto:jerrychoices1998@gmail.com" title="Email me" aria-label="Email me">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fas fa-envelope fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+            
+              Quill Joins Stars
+            
+            &nbsp;&bull;&nbsp;
+          
+          &copy;
+          
+            2023
+          
+
+          
+            &nbsp;&bull;&nbsp;
+          
+          
+            <a href="https://jerryc2009.github.io/">Quill Joins Stars</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          由 <a href="https://gohugo.io">Hugo v0.146.7</a> 强力驱动 &nbsp;&bull;&nbsp; 主题 <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> 移植自 <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+      
+
+      <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="https://jerryc2009.github.io/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="https://jerryc2009.github.io/js/load-photoswipe.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>

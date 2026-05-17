@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Beautful Post Copies on Quill Joins Stars</title>
+    <link>http://localhost:1313/beautful-post-copy/</link>
+    <description>Recent content in Beautful Post Copies on Quill Joins Stars</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>jerrychoices1998@gmail.com (Quill Joins Stars)</managingEditor>
+    <webMaster>jerrychoices1998@gmail.com (Quill Joins Stars)</webMaster>
+    <lastBuildDate>Mon, 05 Jan 2015 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/beautful-post-copy/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>First post!</title>
+      <link>http://localhost:1313/beautful-post-copy/2015-01-04-first-post/</link>
+      <pubDate>Mon, 05 Jan 2015 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>http://localhost:1313/beautful-post-copy/2015-01-04-first-post/</guid>
+      <description>&lt;p&gt;This is my first post, how exciting!&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

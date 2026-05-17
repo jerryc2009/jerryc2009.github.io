@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Categories on Quill Joins Stars</title>
+    <link>https://jerryc2009.github.io/categories/</link>
+    <description>Recent content in Categories on Quill Joins Stars</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>jerrychoices1998@gmail.com (Quill Joins Stars)</managingEditor>
+    <webMaster>jerrychoices1998@gmail.com (Quill Joins Stars)</webMaster>
+    <lastBuildDate>Sat, 18 Mar 2023 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jerryc2009.github.io/categories/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>摄影</title>
+      <link>https://jerryc2009.github.io/categories/%E6%91%84%E5%BD%B1/</link>
+      <pubDate>Sat, 18 Mar 2023 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/categories/%E6%91%84%E5%BD%B1/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>生活记录</title>
+      <link>https://jerryc2009.github.io/categories/%E7%94%9F%E6%B4%BB%E8%AE%B0%E5%BD%95/</link>
+      <pubDate>Wed, 08 Mar 2023 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/categories/%E7%94%9F%E6%B4%BB%E8%AE%B0%E5%BD%95/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>开发探索</title>
+      <link>https://jerryc2009.github.io/categories/%E5%BC%80%E5%8F%91%E6%8E%A2%E7%B4%A2/</link>
+      <pubDate>Mon, 12 Dec 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/categories/%E5%BC%80%E5%8F%91%E6%8E%A2%E7%B4%A2/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>遥感&amp;算法</title>
+      <link>https://jerryc2009.github.io/categories/%E9%81%A5%E6%84%9F%E7%AE%97%E6%B3%95/</link>
+      <pubDate>Mon, 05 Dec 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/categories/%E9%81%A5%E6%84%9F%E7%AE%97%E6%B3%95/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Python应用开发</title>
+      <link>https://jerryc2009.github.io/categories/python%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/</link>
+      <pubDate>Thu, 22 Sep 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/categories/python%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>环境部署</title>
+      <link>https://jerryc2009.github.io/categories/%E7%8E%AF%E5%A2%83%E9%83%A8%E7%BD%B2/</link>
+      <pubDate>Sun, 03 Jul 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/categories/%E7%8E%AF%E5%A2%83%E9%83%A8%E7%BD%B2/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Python遥感处理</title>
+      <link>https://jerryc2009.github.io/categories/python%E9%81%A5%E6%84%9F%E5%A4%84%E7%90%86/</link>
+      <pubDate>Wed, 01 Jun 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/categories/python%E9%81%A5%E6%84%9F%E5%A4%84%E7%90%86/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>机器学习</title>
+      <link>https://jerryc2009.github.io/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/</link>
+      <pubDate>Fri, 20 Aug 2021 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

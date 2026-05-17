@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Python遥感处理 on Quill Joins Stars</title>
+    <link>https://jerryc2009.github.io/categories/python%E9%81%A5%E6%84%9F%E5%A4%84%E7%90%86/</link>
+    <description>Recent content in Python遥感处理 on Quill Joins Stars</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>jerrychoices1998@gmail.com (Quill Joins Stars)</managingEditor>
+    <webMaster>jerrychoices1998@gmail.com (Quill Joins Stars)</webMaster>
+    <lastBuildDate>Wed, 01 Jun 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jerryc2009.github.io/categories/python%E9%81%A5%E6%84%9F%E5%A4%84%E7%90%86/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>GDAL提取多矢量点卷积核的栅格和矢量</title>
+      <link>https://jerryc2009.github.io/post/2022-06-01-gdal%E6%8F%90%E5%8F%96%E5%A4%9A%E7%9F%A2%E9%87%8F%E7%82%B9%E5%8D%B7%E7%A7%AF%E6%A0%B8%E7%9A%84%E6%A0%85%E6%A0%BC%E5%92%8C%E7%9F%A2%E9%87%8F/</link>
+      <pubDate>Wed, 01 Jun 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/2022-06-01-gdal%E6%8F%90%E5%8F%96%E5%A4%9A%E7%9F%A2%E9%87%8F%E7%82%B9%E5%8D%B7%E7%A7%AF%E6%A0%B8%E7%9A%84%E6%A0%85%E6%A0%BC%E5%92%8C%E7%9F%A2%E9%87%8F/</guid>
+      <description>&lt;h2 id=&#34;前言&#34;&gt;前言&lt;/h2&gt;&#xA;&lt;p&gt;前段时间接了一个小程序活，对方似乎是需要卷积数据做实验，然后需要利用多个矢量点提取3X3核和5X5核点栅格数据做实验，委托我写一个python模块去提取这个所有矢量点周围的9个或25个栅格高程点，虽然我也不太理解这个实验，但是毕竟也不是没办法实现，所以索性接了下来，锻炼一下GDAL的使用。最后处理得到的结果见下图，效果还是可以的。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Python批量计算Landsat NDVI并输出tiff</title>
+      <link>https://jerryc2009.github.io/post/%E6%A4%8D%E8%A2%AB%E6%8C%87%E6%95%B0/</link>
+      <pubDate>Sun, 29 May 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/%E6%A4%8D%E8%A2%AB%E6%8C%87%E6%95%B0/</guid>
+      <description>&lt;h2 id=&#34;rasterio包介绍与安装&#34;&gt;Rasterio包介绍与安装&lt;/h2&gt;&#xA;&lt;p&gt;Rasterio包能够读取和写入GeoTIFF和其他格式，并返回 Numpy N 维数组或 GeoJSON 地理json，是一个基于GDAL开发的强大的栅格数据处理python包。&lt;/p&gt;&#xA;&lt;p&gt;Anaconda安装该包仅使用一行命令即可：&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;conda&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;install&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;rasterio&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;如果上面命令安装报错的话，可以试一下以下任意一行conda官方频道安装：&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Python计算Landsat8每个像素的太阳和传感器方位角和天顶角</title>
+      <link>https://jerryc2009.github.io/post/%E4%BC%A0%E6%84%9F%E5%99%A8%E5%A7%BF%E6%80%81/</link>
+      <pubDate>Sat, 30 Apr 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/%E4%BC%A0%E6%84%9F%E5%99%A8%E5%A7%BF%E6%80%81/</guid>
+      <description>&lt;p&gt;经历了从Hexo迁移到hugo的庞大工程以后，发现一直以来都在整框架配置，没有把文章落到实处，因此现在把一直囤积的内容先写了。本文介绍基于python-l8-angles生成Landsat系列数据太阳高度角等姿态的逐像元数据，最终基于该包生成遥感器姿态的栅格图像。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

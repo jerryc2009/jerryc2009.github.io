@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Python打包 on Quill Joins Stars</title>
+    <link>https://jerryc2009.github.io/tags/python%E6%89%93%E5%8C%85/</link>
+    <description>Recent content in Python打包 on Quill Joins Stars</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>jerrychoices1998@gmail.com (Quill Joins Stars)</managingEditor>
+    <webMaster>jerrychoices1998@gmail.com (Quill Joins Stars)</webMaster>
+    <lastBuildDate>Mon, 12 Dec 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jerryc2009.github.io/tags/python%E6%89%93%E5%8C%85/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>摆脱pysimplegui依赖，转向QT的拥抱</title>
+      <link>https://jerryc2009.github.io/post/qthread/</link>
+      <pubDate>Mon, 12 Dec 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/qthread/</guid>
+      <description>&lt;h2 id=&#34;前言&#34;&gt;前言&lt;/h2&gt;&#xA;&lt;p&gt;由于户口本信息识别的ocr算法需要用到百度家的飞桨框架，他们家的识别理论上目前也是国内做的最好的了，之前在使用&lt;code&gt;pysimplegui&lt;/code&gt;打包成可执行文件（exe）时，发现一运行起来就会将整个界面锁死，目前也没有找到在simplegui上的多线程解法。想想为了以后程序的集成， qt这关还是得走一走的，索性学习了一段时间的&lt;code&gt;pyqt5&lt;/code&gt;，还好现在资料还多一些，而且还得到了大佬的帮助，不然多线程这个是真的麻烦。现在就介绍本次户口本信息识别的技术流程。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

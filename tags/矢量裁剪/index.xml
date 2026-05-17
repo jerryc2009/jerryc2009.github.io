@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>矢量裁剪 on Quill Joins Stars</title>
+    <link>https://jerryc2009.github.io/tags/%E7%9F%A2%E9%87%8F%E8%A3%81%E5%89%AA/</link>
+    <description>Recent content in 矢量裁剪 on Quill Joins Stars</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>jerrychoices1998@gmail.com (Quill Joins Stars)</managingEditor>
+    <webMaster>jerrychoices1998@gmail.com (Quill Joins Stars)</webMaster>
+    <lastBuildDate>Mon, 25 Jul 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jerryc2009.github.io/tags/%E7%9F%A2%E9%87%8F%E8%A3%81%E5%89%AA/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Python的各种矢量操作合集</title>
+      <link>https://jerryc2009.github.io/post/shp%E6%93%8D%E4%BD%9C/</link>
+      <pubDate>Mon, 25 Jul 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/shp%E6%93%8D%E4%BD%9C/</guid>
+      <description>&lt;h3 id=&#34;前言&#34;&gt;前言&lt;/h3&gt;&#xA;&lt;p&gt;由于工程上需要进行各种矢量的逻辑运算，类似arcgis的merge，union等，在开源环境下目前还没有人做过特别好的总结，这里由于涉及的逻辑运算处理很多，所以写一篇文章总结一下。（封面图:wallhaven，侵删）&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

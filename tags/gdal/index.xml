@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>GDAL on Quill Joins Stars</title>
+    <link>https://jerryc2009.github.io/tags/gdal/</link>
+    <description>Recent content in GDAL on Quill Joins Stars</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>jerrychoices1998@gmail.com (Quill Joins Stars)</managingEditor>
+    <webMaster>jerrychoices1998@gmail.com (Quill Joins Stars)</webMaster>
+    <lastBuildDate>Sun, 26 Jun 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jerryc2009.github.io/tags/gdal/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>6S大气校正的Python实现</title>
+      <link>https://jerryc2009.github.io/post/6s%E5%A4%A7%E6%B0%94%E6%A0%A1%E6%AD%A3/</link>
+      <pubDate>Sun, 26 Jun 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/6s%E5%A4%A7%E6%B0%94%E6%A0%A1%E6%AD%A3/</guid>
+      <description>&lt;h2 id=&#34;前言&#34;&gt;前言&lt;/h2&gt;&#xA;&lt;p&gt;毕业设计做了一个Landsat数据的辐射定标、大气校正、裁剪、NDVI等指数计算的流程化批处理，现在任务上要实现GF-7数据的校正，其中有些内容需要修改，正好趁这个机会把这整个内容梳理一遍。6S大气校正python包名字是&lt;code&gt;Py6s&lt;/code&gt;，该包由南安普顿的博士&lt;em&gt;R.T. Wilson&lt;/em&gt;开发并维护，具体的&lt;a href=&#34;https://py6s.readthedocs.io/en/latest/introduction.html&#34;&gt;介绍和使用&lt;/a&gt;可以自行查看，官网内有规范的示例和实际应用案例。目前包内集成了Landsat数据的各种传感器的处理参数，直接可以调用，但是国产卫星的校正参数如&lt;strong&gt;增益 (&lt;em&gt;gain&lt;/em&gt;)&lt;/strong&gt; 和&lt;strong&gt;偏置值(&lt;em&gt;bias&lt;/em&gt;)&lt;/strong&gt;，只在&lt;a href=&#34;http://www.cresda.com/CN/Downloads/dbcs/index.shtml&#34;&gt;中国资源卫星应用中心&lt;/a&gt;有发布，该网站还发布了校正用的&lt;strong&gt;光谱响应函数&lt;/strong&gt;(&lt;em&gt;SRF&lt;/em&gt;)，需要自己整理起来才能进行6s校正处理。至于更多大气叫校正的原理什么的，有需要的话自己查一下论文或者其他博客吧，这里就推荐几个，比如&lt;a href=&#34;https://blog.csdn.net/VickyChenVC/article/details/107861708&#34;&gt;遥感之心&lt;/a&gt;、&lt;a href=&#34;https://blog.csdn.net/qq_45110581/article/details/108615415?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522165623772216782391880813%2522%252C%2522scm%2522%253A%252220140713.130102334.pc%255Fall.%2522%257D&amp;amp;request_id=165623772216782391880813&amp;amp;biz_id=0&amp;amp;utm_medium=distribute.pc_search_result.none-task-blog-2~all~first_rank_ecpm_v1~pc_rank_34-1-108615415-null-null.142%5ev24%5epc_rank_34,157%5ev15%5enew_3&amp;amp;utm_term=6s%E5%A4%A7%E6%B0%94%E6%A0%A1%E6%AD%A3&amp;amp;spm=1018.2226.3001.4187&#34;&gt;冰柚子&#xA;&lt;/a&gt;等。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Python网络分析: GIS最短路径</title>
+      <link>https://jerryc2009.github.io/post/%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84/</link>
+      <pubDate>Sat, 25 Jun 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84/</guid>
+      <description>&lt;h2 id=&#34;前言&#34;&gt;前言&lt;/h2&gt;&#xA;&lt;p&gt;最近看到了《python地理空间分析指南》（第二版）中在第 8.5 章节中最短路径的实现，正好有些工程问题需要用这个算法解决，所以往里边钻研了一些。把代码拿来一&lt;code&gt;RUN&lt;/code&gt;发现，bug还真不少，各种各样的问题，一通解决下来都快一个月了，不过其实也能理解，这书是14年出的好像，networkx都迭代好几个版本了，在查官网的时候安装了好几个虚拟环境才找出问题所在，好在最后也是成功解决，在这里写一篇文章记录一下这个算法的实现和改良，本文所有代码的运行python版本为3.8 。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>GDAL提取多矢量点卷积核的栅格和矢量</title>
+      <link>https://jerryc2009.github.io/post/2022-06-01-gdal%E6%8F%90%E5%8F%96%E5%A4%9A%E7%9F%A2%E9%87%8F%E7%82%B9%E5%8D%B7%E7%A7%AF%E6%A0%B8%E7%9A%84%E6%A0%85%E6%A0%BC%E5%92%8C%E7%9F%A2%E9%87%8F/</link>
+      <pubDate>Wed, 01 Jun 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/2022-06-01-gdal%E6%8F%90%E5%8F%96%E5%A4%9A%E7%9F%A2%E9%87%8F%E7%82%B9%E5%8D%B7%E7%A7%AF%E6%A0%B8%E7%9A%84%E6%A0%85%E6%A0%BC%E5%92%8C%E7%9F%A2%E9%87%8F/</guid>
+      <description>&lt;h2 id=&#34;前言&#34;&gt;前言&lt;/h2&gt;&#xA;&lt;p&gt;前段时间接了一个小程序活，对方似乎是需要卷积数据做实验，然后需要利用多个矢量点提取3X3核和5X5核点栅格数据做实验，委托我写一个python模块去提取这个所有矢量点周围的9个或25个栅格高程点，虽然我也不太理解这个实验，但是毕竟也不是没办法实现，所以索性接了下来，锻炼一下GDAL的使用。最后处理得到的结果见下图，效果还是可以的。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

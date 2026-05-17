@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>语义分割 on Quill Joins Stars</title>
+    <link>http://localhost:1313/tags/%E8%AF%AD%E4%B9%89%E5%88%86%E5%89%B2/</link>
+    <description>Recent content in 语义分割 on Quill Joins Stars</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>jerrychoices1998@gmail.com (Quill Joins Stars)</managingEditor>
+    <webMaster>jerrychoices1998@gmail.com (Quill Joins Stars)</webMaster>
+    <lastBuildDate>Thu, 30 Mar 2023 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/%E8%AF%AD%E4%B9%89%E5%88%86%E5%89%B2/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>mmsegmentation遥感语义分割使用小记</title>
+      <link>http://localhost:1313/post/mmseg/</link>
+      <pubDate>Thu, 30 Mar 2023 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>http://localhost:1313/post/mmseg/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

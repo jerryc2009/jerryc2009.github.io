@@ -1,0 +1,640 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-cn" itemscope itemtype="http://schema.org/WebPage" data-theme="light">
+  <head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+ 
+
+
+    <title>GEOBIA：python实现遥感面向对象分类</title>
+
+  <meta name="description" content="基于scikit-learn，skimage等包实现遥感影像随机森林面向对象分类.">
+  <meta name="author" content="Quill Joins Stars"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/#website",
+  "@type": "WebSite",
+  "name": "Quill Joins Stars",
+  "url": "https://jerryc2009.github.io/"
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/#organization",
+  "@type": "Organization",
+  "name": "Quill Joins Stars",
+  "url": "https://jerryc2009.github.io/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/post/geobia/",
+  "@type": "WebPage",
+  "breadcrumb": {
+    "@id": "https://jerryc2009.github.io/post/geobia/#breadcrumb"
+  },
+  "name": "GEOBIA：python实现遥感面向对象分类",
+  "url": "https://jerryc2009.github.io/post/geobia/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/post/geobia/#breadcrumb",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "item": "https://jerryc2009.github.io/",
+      "name": "Home",
+      "position": 1
+    },
+    {
+      "@type": "ListItem",
+      "item": "https://jerryc2009.github.io/post/",
+      "name": "Posts",
+      "position": 2
+    },
+    {
+      "@type": "ListItem",
+      "item": "https://jerryc2009.github.io/post/geobia/",
+      "name": "GEOBIA：python实现遥感面向对象分类",
+      "position": 3
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/post/geobia/#article",
+  "@type": "Article",
+  "author": {
+    "@id": "https://jerryc2009.github.io/#author",
+    "name": "Quill Joins Stars",
+    "url": "https://jerryc2009.github.io/"
+  },
+  "dateCreated": "2022-08-05T00:00:00+00:00",
+  "dateModified": "2022-08-05T00:00:00+00:00",
+  "datePublished": "2022-08-05T00:00:00+00:00",
+  "description": "基于scikit-learn，skimage等包实现遥感影像随机森林面向对象分类.",
+  "headline": "GEOBIA：python实现遥感面向对象分类",
+  "image": "https://jerryc2009.github.io/img/avatar-icon.png",
+  "inLanguage": "zh-cn",
+  "isPartOf": {
+    "@id": "https://jerryc2009.github.io/post/geobia/"
+  },
+  "keywords": [
+    "GEOBIA",
+    "随机森林",
+    "超像素分割",
+    "SLIC",
+    "quickshift"
+  ],
+  "mainEntityOfPage": {
+    "@id": "https://jerryc2009.github.io/post/geobia/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "logo": {
+      "@type": "ImageObject",
+      "height": 60,
+      "url": "https://jerryc2009.github.io/img/avatar-icon.png",
+      "width": 60
+    },
+    "name": "Quill Joins Stars"
+  },
+  "wordCount": 580
+}
+</script>
+
+
+<meta property="og:url" content="https://jerryc2009.github.io/post/geobia/">
+  <meta property="og:site_name" content="Quill Joins Stars">
+  <meta property="og:title" content="GEOBIA：python实现遥感面向对象分类">
+  <meta property="og:description" content="基于scikit-learn，skimage等包实现遥感影像随机森林面向对象分类.">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2022-08-05T00:00:00+00:00">
+    <meta property="article:modified_time" content="2022-08-05T00:00:00+00:00">
+    <meta property="article:tag" content="GEOBIA">
+    <meta property="article:tag" content="随机森林">
+    <meta property="article:tag" content="超像素分割">
+    <meta property="article:tag" content="SLIC">
+    <meta property="article:tag" content="Quickshift">
+
+  <meta name="twitter:title" content="GEOBIA：python实现遥感面向对象分类" />
+  <meta name="twitter:description" content="基于scikit-learn，skimage等包实现遥感影像随机森林面向对象分类.">
+  <meta name="twitter:image" content="https://jerryc2009.github.io/img/avatar-icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href='https://jerryc2009.github.io/img/favicon.ico' rel='icon' type='image/x-icon'/>
+  <meta name="generator" content="Hugo 0.146.7">
+  <link rel="alternate" href="https://jerryc2009.github.io/index.xml" type="application/rss+xml" title="Quill Joins Stars"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"><link rel="stylesheet" href="https://jerryc2009.github.io/css/main.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="https://jerryc2009.github.io/css/syntax.css" /><link rel="stylesheet" href="https://jerryc2009.github.io/css/codeblock.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="https://jerryc2009.github.io/">Quill Joins Stars</a>
+    <div class="d-flex align-items-center">
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="切换导航">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="navbar-nav ms-auto">
+        
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="about" href="/page/about/">about</a>
+            </li>
+          
+        
+
+          
+
+        
+      </ul>
+      
+
+
+    </div>
+
+    
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="Quill Joins Stars" href="https://jerryc2009.github.io/">
+              <img class="avatar-img" src="https://jerryc2009.github.io/img/avatar-icon.png" alt="Quill Joins Stars" />
+             
+            </a>
+          </div>
+        </div>
+      
+    
+
+  </div>
+</nav>
+
+
+
+
+
+    
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="post-heading">
+              
+              
+                <h1>GEOBIA：python实现遥感面向对象分类</h1>
+              
+              
+              
+              
+
+
+              
+                <span class="post-meta">
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;发表于 August 5, 2022
+  
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;580&nbsp;个字
+  
+  
+  
+</span>
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+
+
+  </header>
+
+
+    
+  <div class="container" role="main">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <article role="main" class="blog-post">
+          
+
+          
+
+
+          <p>易康（<em>eCognition</em>）软件，熟悉遥感面向对象分类的朋友想必都不会陌生，德国几位老工程师开发出来的一个面向对象分类的非常牛的软件，可以用于医学和遥感等多光谱影像的面向对象分类。</p>
+<p>面向对象分类其实在学界统称基于对象的图像分析（OBIA），而在遥感等地学细分领域中，其称为基于地理对象的图像分析（GEOBIA），这种算法优势非常明显。与普通的像元暴力迭代分类不同，对象的概念体现在同质像元的集合，这样能够很大程度去除“椒盐效应”，区别于模糊分类的效果，其对象边界明显。</p>
+<p>面向对象的处理方法中最重要的一部分是图像分割。现有图像分割算法主要有分水岭、SLIC、quickshift以及经典图割（Graphcut）等，按用途的不同，前三者会区分到细分领域中使用，比如医学中最多使用的往往是分水岭和SLIC，遥感中使用的最多是quickshift，其次SLIC。</p>
+<p>实际上，ecognition已经很好地满足了现有研究前言的需求，不知道养活了多少文章，但是关键它是商业软件，虽然能破解但是作为开源GIS爱好者，其实能够写出它的开源方案，应该是一个小小心愿吧。本次分割我用的是一副自己裁剪出来的小型数据，主要是为了省时间和方便写文章。</p>
+<p>区域内有水有植被、裸地、建筑用地，基本大类都全了，应该是不差的实验数据。</p>
+<h3 id="分割算法">分割算法</h3>
+<p>先介绍我用的其中两种分割算法吧。</p>
+<p>SLIC分割是基于种子数的分割结果，按照设定的超像素个数，在图像内均匀的分配种子点。所以种子数量是影像分割的效果和速度的关键，数量越多，分割越精细，分割时间越长。不过在最近的实验中发现，种子数对时间的影响程度并不算大，而在像素数量的影响程度远大于前几个指标。在做10000*10000的像元分割时，种子数10000的分割时间达到了5min。当然这也不算很严谨的实验数据，还需要多做几个实验才能得出规律。在<code>scikit-image</code>python包中，SLIC已经被集成，当然自己写也不是什么问题，但是造轮不可取。该算法中的参数很多，但是主要还是分割种子数和紧凑性，其中紧凑性指示可选平衡色彩接近度和空间接近度，数值越高，空间接近度越重，使得超像素形状更加平方/立方，这个参数在一般情况的调参中，一般以10倍的大小浮动分割，查看情况，例如0.01,0.1,1,10，100。其他参数就按需设置了，这里不做赘述。</p>
+<p>quickshift即快速位移聚类算法，也是非常强大的一种分割算法，基于核平均移动的近似值，可以在多尺度上计算分层分段，一定程度上对遥感尺度效应有奇效。quickshift最重要的参数有三两个，一个是ratio，是介于0和1之间平衡色彩空间接近度和图像空间接近，较高的值会增加色彩空间的重量。kernel_size是可选用于平滑样本密度的高斯内核宽度。越高意味着越少的群集。max_dist是可选数据距离的切点。越高意味着越少的群集。</p>
+<p>现在先来看下用<code>scikit-image</code>包处理遥感tif影像的效果，代码如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">skimage.segmentation</span> <span class="kn">import</span> <span class="n">mark_boundaries</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">osgeo</span> <span class="kn">import</span>  <span class="n">gdal</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">skimage.segmentation</span> <span class="kn">import</span>  <span class="n">slic</span><span class="p">,</span> <span class="n">quickshift</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">read_img</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dataset</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">im_width</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">RasterXSize</span>
+</span></span><span class="line"><span class="cl">    <span class="n">im_height</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">RasterYSize</span>
+</span></span><span class="line"><span class="cl">    <span class="n">im_geotrans</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">GetGeoTransform</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">im_proj</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">GetProjection</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">im_data</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">ReadAsArray</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">im_width</span><span class="p">,</span> <span class="n">im_height</span><span class="p">)</span> <span class="c1">#0, 0, im_width, im_height</span>
+</span></span><span class="line"><span class="cl">    <span class="k">del</span> <span class="n">dataset</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">im_width</span><span class="p">,</span> <span class="n">im_height</span><span class="p">,</span> <span class="n">im_proj</span><span class="p">,</span> <span class="n">im_geotrans</span><span class="p">,</span> <span class="n">im_data</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">write_img</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">im_proj</span><span class="p">,</span> <span class="n">im_geotrans</span><span class="p">,</span> <span class="n">im_data</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="s1">&#39;int8&#39;</span> <span class="ow">in</span> <span class="n">im_data</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">datatype</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">GDT_Byte</span>
+</span></span><span class="line"><span class="cl">    <span class="k">elif</span> <span class="s1">&#39;int16&#39;</span> <span class="ow">in</span> <span class="n">im_data</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">datatype</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">GDT_UInt16</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">datatype</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">GDT_Float32</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">im_data</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">im_bands</span><span class="p">,</span> <span class="n">im_height</span><span class="p">,</span> <span class="n">im_width</span> <span class="o">=</span> <span class="n">im_data</span><span class="o">.</span><span class="n">shape</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">im_bands</span><span class="p">,</span> <span class="p">(</span><span class="n">im_height</span><span class="p">,</span> <span class="n">im_width</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">im_data</span><span class="o">.</span><span class="n">shape</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">driver</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">GetDriverByName</span><span class="p">(</span><span class="s2">&#34;GTiff&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dataset</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">Create</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">im_width</span><span class="p">,</span> <span class="n">im_height</span><span class="p">,</span> <span class="n">im_bands</span><span class="p">,</span> <span class="n">datatype</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">dataset</span><span class="o">.</span><span class="n">SetGeoTransform</span><span class="p">(</span><span class="n">im_geotrans</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dataset</span><span class="o">.</span><span class="n">SetProjection</span><span class="p">(</span><span class="n">im_proj</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">im_bands</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">dataset</span><span class="o">.</span><span class="n">GetRasterBand</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">WriteArray</span><span class="p">(</span><span class="n">im_data</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">im_bands</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">dataset</span><span class="o">.</span><span class="n">GetRasterBand</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">WriteArray</span><span class="p">(</span><span class="n">im_data</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">del</span> <span class="n">dataset</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">img_path</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&#34;.\test.tif&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">temp_path</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&#34;.\classification&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">im_width</span><span class="p">,</span> <span class="n">im_height</span><span class="p">,</span> <span class="n">im_proj</span><span class="p">,</span> <span class="n">im_geotrans</span><span class="p">,</span> <span class="n">im_data</span> <span class="o">=</span> <span class="n">read_img</span><span class="p">(</span><span class="n">img_path</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">im_data</span> <span class="o">=</span> <span class="n">im_data</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">temp</span> <span class="o">=</span> <span class="n">im_data</span><span class="o">.</span><span class="n">transpose</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#segments_quick = quickshift(temp, kernel_size=3, max_dist=6, ratio=0.5)</span>
+</span></span><span class="line"><span class="cl"><span class="n">segments_quick</span> <span class="o">=</span> <span class="n">slic</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span> <span class="n">n_segments</span><span class="o">=</span><span class="mi">25000</span><span class="p">,</span> <span class="n">compactness</span><span class="o">=</span><span class="mf">10.</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">mark0</span> <span class="o">=</span> <span class="n">mark_boundaries</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span> <span class="n">segments_quick</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">save_path</span> <span class="o">=</span> <span class="n">temp_path</span> <span class="o">+</span> <span class="s2">&#34;temp.tif&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">re0</span> <span class="o">=</span> <span class="n">mark0</span><span class="o">.</span><span class="n">transpose</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">write_img</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="n">im_proj</span><span class="p">,</span> <span class="n">im_geotrans</span><span class="p">,</span> <span class="n">re0</span><span class="p">)</span>
+</span></span></code></pre></div><p>返回的是一个二维数组，每个聚类的块的像元值都是一样的，而这个值仅代表这个块的顺序，不代表任何遥感或者物理意义。可以把这些值叫做ID。这些ID值，也是后续作为二维空间定位的重要数值。简单看一下这些分割以后的图像长什么样：</p>
+<p>当然，代码执行完之后输出的其实是栅格tif，但是栅格文件不方便查看，所以我把栅格转成了矢量线，叠合在原来的多光谱遥感影像上，这样读者可以大致感受分割的情况。</p>
+<h3 id="地类数据">地类数据</h3>
+<p>地物类别的数据是我自己用arcmap制作的，影像被我裁剪成了700*500的像元数以后，在该影像上根据目视简单分了几个大类：</p>
+<ol>
+<li>林地</li>
+<li>裸地</li>
+<li>建筑</li>
+<li>水域</li>
+</ol>
+<p>按照机器学习惯例，需要把label数据拆分为测试集和验证集，比率是7：3，这里利用geopandas能够轻松实现，代码如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-PYTHON" data-lang="PYTHON"><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="sa">r</span><span class="s2">&#34;.\sub_sample.shp&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">class_names</span> <span class="o">=</span> <span class="n">gdf</span><span class="p">[</span><span class="s1">&#39;label&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">class_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">class_names</span><span class="o">.</span><span class="n">size</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">&#39;label&#39;</span><span class="p">:</span> <span class="n">class_names</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="n">class_ids</span><span class="p">})</span>
+</span></span><span class="line"><span class="cl"><span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="sa">r</span><span class="s2">&#34;.\temp.csv&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">gdf</span><span class="p">[</span><span class="s1">&#39;type&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">gdf</span><span class="p">[</span><span class="s1">&#39;label&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">class_names</span><span class="p">,</span> <span class="n">class_ids</span><span class="p">)))</span>
+</span></span><span class="line"><span class="cl"><span class="n">gdf_train</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">frac</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>  
+</span></span><span class="line"><span class="cl"><span class="n">gdf_test</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">gdf_train</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">gdf_train</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="sa">r</span><span class="s2">&#34;.\train_data1.shp&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">gdf_test</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="sa">r</span><span class="s2">&#34;.\test_data1.shp&#34;</span><span class="p">)</span>
+</span></span></code></pre></div><h3 id="构建特征">构建特征</h3>
+<p>还是那句老话：
+创造新的特征是一件十分困难的事情，需要丰富的专业知识和大量的时间。机器学习应用的本质基本上就是特征工程。——<em>Andrew Ng</em></p>
+<p>作为遥感的面向对象分类，可选的特征数可达上百个，一般选用的特征包括各种植被指数、均值、方差、标准差、灰度共生矩阵等，还有研究者利用其他如物候、温度等数据参与特征构建，然后进行特征优选，最后把特征放入随机森林训练器进行分类，本次实验重点在于python的实现，所以并没有构建过多的特征，而少量的特征意味着不需要进行特征优选，省了很多步骤。</p>
+<p>值得一提的是，在特征构建这一步中，所花费的时长是分割的好几十倍，因此如果影像很大，还需要写多线程去加速特征构建过程。在10000*10000像元数的影像中，仅有三个特征的训练时长达到了1.5小时。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-PYTHON" data-lang="PYTHON"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">segment_features</span><span class="p">(</span><span class="n">segment_pixels</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">features</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">npixels</span><span class="p">,</span> <span class="n">nbands</span> <span class="o">=</span> <span class="n">segment_pixels</span><span class="o">.</span><span class="n">shape</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nbands</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">stats</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">segment_pixels</span><span class="p">[:,</span> <span class="n">b</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">        <span class="n">band_stats</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">minmax</span><span class="p">)</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">stats</span><span class="p">)[</span><span class="mi">2</span><span class="p">:]</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">npixels</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">band_stats</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span></span><span class="line"><span class="cl">        <span class="n">features</span> <span class="o">+=</span> <span class="n">band_stats</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">features</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">segment_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">segments</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">objects</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl"><span class="n">object_ids</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="nb">id</span> <span class="ow">in</span> <span class="n">segment_ids</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">segment_pixels</span> <span class="o">=</span> <span class="n">temp</span><span class="p">[</span><span class="n">segments</span> <span class="o">==</span> <span class="nb">id</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">object_features</span> <span class="o">=</span> <span class="n">segment_features</span><span class="p">(</span><span class="n">segment_pixels</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">objects</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">object_features</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">object_ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+</span></span></code></pre></div><h3 id="地类矢量转栅格">地类矢量转栅格</h3>
+<p>这一步是为了能让地类值和影像的对象落在同一区域，从而将影像中的分割对象同化为实际地物类别。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-PYTHON" data-lang="PYTHON"><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">train_fn</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&#34;.\train_data1.shp&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">train_ds</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="n">train_fn</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">lyr</span> <span class="o">=</span> <span class="n">train_ds</span><span class="o">.</span><span class="n">GetLayer</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">driver</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">GetDriverByName</span><span class="p">(</span><span class="s1">&#39;MEM&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">target_ds</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">Create</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">im_width</span><span class="p">,</span> <span class="n">im_height</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">gdal</span><span class="o">.</span><span class="n">GDT_UInt16</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">target_ds</span><span class="o">.</span><span class="n">SetGeoTransform</span><span class="p">(</span><span class="n">im_geotrans</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">target_ds</span><span class="o">.</span><span class="n">SetProjection</span><span class="p">(</span><span class="n">im_proj</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">options</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;ATTRIBUTE=tyPE&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">gdal</span><span class="o">.</span><span class="n">RasterizeLayer</span><span class="p">(</span><span class="n">target_ds</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">lyr</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">data</span> <span class="o">=</span> <span class="n">target_ds</span><span class="o">.</span><span class="n">GetRasterBand</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">ReadAsArray</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">ground_truth</span> <span class="o">=</span> <span class="n">target_ds</span><span class="o">.</span><span class="n">GetRasterBand</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">ReadAsArray</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">ground_truth</span> <span class="o">=</span> <span class="n">ground_truth</span><span class="o">.</span><span class="n">transpose</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">classes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">ground_truth</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span>
+</span></span></code></pre></div><p>最终得到带有地物类别数据的栅格点数据。</p>
+<h3 id="特征匹配">特征匹配</h3>
+<p>将得到的栅格点真实地物数据通过迭代与影像对象相匹配后，通过迭代器寻找对象的相应特征。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-PYTHON" data-lang="PYTHON"><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">segments_per_class</span> <span class="o">=</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">klass</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">segments_of_class</span> <span class="o">=</span> <span class="n">segments</span><span class="p">[</span><span class="n">ground_truth</span> <span class="o">==</span> <span class="n">klass</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">segments_per_class</span><span class="p">[</span><span class="n">klass</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">segments_of_class</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">intersection</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">accum</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">class_segments</span> <span class="ow">in</span> <span class="n">segments_per_class</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">    <span class="n">intersection</span> <span class="o">|=</span> <span class="n">accum</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">class_segments</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">accum</span> <span class="o">|=</span> <span class="n">class_segments</span>
+</span></span><span class="line"><span class="cl"><span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">intersection</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&#34;Segment(s) represent multiple classes&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s2">&#34;adjust complete&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">end3</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Running time2: </span><span class="si">%s</span><span class="s1"> Seconds&#39;</span><span class="o">%</span><span class="p">(</span><span class="n">end3</span><span class="o">-</span><span class="n">start3</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s2">&#34;start train randomforest classification&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">start4</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">train_img</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">segments</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">threshold</span> <span class="o">=</span> <span class="n">train_img</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span> 
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">klass</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">class_label</span> <span class="o">=</span> <span class="n">threshold</span> <span class="o">+</span> <span class="n">klass</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">segment_id</span> <span class="ow">in</span> <span class="n">segments_per_class</span><span class="p">[</span><span class="n">klass</span><span class="p">]:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">train_img</span><span class="p">[</span><span class="n">train_img</span> <span class="o">==</span> <span class="n">segment_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">class_label</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">train_img</span><span class="p">[</span><span class="n">train_img</span> <span class="o">&lt;=</span> <span class="n">threshold</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl"><span class="n">train_img</span><span class="p">[</span><span class="n">train_img</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">]</span> <span class="o">-=</span> <span class="n">threshold</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">training_objects</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl"><span class="n">training_labels</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">klass</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">class_train_object</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">objects</span><span class="p">)</span> <span class="k">if</span> <span class="n">segment_ids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="ow">in</span> <span class="n">segments_per_class</span><span class="p">[</span><span class="n">klass</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">training_labels</span> <span class="o">+=</span> <span class="p">[</span><span class="n">klass</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">class_train_object</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">training_objects</span> <span class="o">+=</span> <span class="n">class_train_object</span>
+</span></span></code></pre></div><p>在实际的影像样本构建过程中，有的地物样本可能彼此距离相差较小，造成两个或多个样本落在同一个分割区域，这样会导致特征匹配迭代无限进行下去，所以我们要从两个或多个样本中取其一，上面的脚本的作用即是如此。</p>
+<h3 id="分类">分类</h3>
+<p>万事俱备。最后利用<code>scikit-learn</code>的随机森林分类器，对样本分割块和其他未定义分割块进行预测，最后将结果输出到栅格中。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-PYTHON" data-lang="PYTHON"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">PolygonizeTheRaster</span><span class="p">(</span><span class="n">inputfile</span><span class="p">,</span><span class="n">outputfile</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dataset</span> <span class="o">=</span> <span class="n">gdal</span><span class="o">.</span><span class="n">Open</span><span class="p">(</span><span class="n">inputfile</span><span class="p">,</span> <span class="n">gdal</span><span class="o">.</span><span class="n">GA_ReadOnly</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">srcband</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">GetRasterBand</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">im_proj</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">GetProjection</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">prj</span> <span class="o">=</span> <span class="n">osr</span><span class="o">.</span><span class="n">SpatialReference</span><span class="p">()</span> 
+</span></span><span class="line"><span class="cl">    <span class="n">prj</span><span class="o">.</span><span class="n">ImportFromWkt</span><span class="p">(</span><span class="n">im_proj</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">drv</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">GetDriverByName</span><span class="p">(</span><span class="s1">&#39;ESRI Shapefile&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dst_ds</span> <span class="o">=</span> <span class="n">drv</span><span class="o">.</span><span class="n">CreateDataSource</span><span class="p">(</span><span class="n">outputfile</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dst_layername</span> <span class="o">=</span> <span class="s1">&#39;out&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dst_layer</span> <span class="o">=</span> <span class="n">dst_ds</span><span class="o">.</span><span class="n">CreateLayer</span><span class="p">(</span><span class="n">dst_layername</span><span class="p">,</span> <span class="n">srs</span><span class="o">=</span><span class="n">prj</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dst_fieldname</span> <span class="o">=</span> <span class="s1">&#39;DN&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">fd</span> <span class="o">=</span> <span class="n">ogr</span><span class="o">.</span><span class="n">FieldDefn</span><span class="p">(</span><span class="n">dst_fieldname</span><span class="p">,</span> <span class="n">ogr</span><span class="o">.</span><span class="n">OFTInteger</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dst_layer</span><span class="o">.</span><span class="n">CreateField</span><span class="p">(</span><span class="n">fd</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dst_field</span> <span class="o">=</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gdal</span><span class="o">.</span><span class="n">Polygonize</span><span class="p">(</span><span class="n">srcband</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dst_layer</span><span class="p">,</span> <span class="n">dst_field</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">classifier</span> <span class="o">=</span> <span class="n">RandomForestClassifier</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>  
+</span></span><span class="line"><span class="cl"><span class="n">classifier</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">training_objects</span><span class="p">,</span> <span class="n">training_labels</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl"><span class="n">predicted</span> <span class="o">=</span> <span class="n">classifier</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">objects</span><span class="p">)</span>  
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">clf</span> <span class="o">=</span> <span class="n">segments</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">segment_id</span><span class="p">,</span> <span class="n">klass</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">segment_ids</span><span class="p">,</span> <span class="n">predicted</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">clf</span><span class="p">[</span><span class="n">clf</span> <span class="o">==</span> <span class="n">segment_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">klass</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># temp = temp.transpose((2, 1, 0))</span>
+</span></span><span class="line"><span class="cl"><span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>  
+</span></span><span class="line"><span class="cl"><span class="n">mask</span><span class="p">[</span><span class="n">mask</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>   
+</span></span><span class="line"><span class="cl"><span class="n">mask</span><span class="p">[</span><span class="n">mask</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">clf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">clf</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">clf</span><span class="p">[</span><span class="n">clf</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">9999.0</span>
+</span></span><span class="line"><span class="cl"><span class="n">clf</span> <span class="o">=</span> <span class="n">clf</span><span class="o">.</span><span class="n">transpose</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">clfds</span> <span class="o">=</span> <span class="n">driverTiff</span><span class="o">.</span><span class="n">Create</span><span class="p">(</span><span class="sa">r</span><span class="s2">&#34;D:\Data\testdata\classification\result.tif&#34;</span><span class="p">,</span> <span class="n">im_width</span><span class="p">,</span> <span class="n">im_height</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                          <span class="mi">1</span><span class="p">,</span> <span class="n">gdal</span><span class="o">.</span><span class="n">GDT_Float32</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl"><span class="n">clfds</span><span class="o">.</span><span class="n">SetGeoTransform</span><span class="p">(</span><span class="n">im_geotrans</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">clfds</span><span class="o">.</span><span class="n">SetProjection</span><span class="p">(</span><span class="n">im_proj</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">clfds</span><span class="o">.</span><span class="n">GetRasterBand</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">SetNoDataValue</span><span class="p">(</span><span class="o">-</span><span class="mf">9999.0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">clfds</span><span class="o">.</span><span class="n">GetRasterBand</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">WriteArray</span><span class="p">(</span><span class="n">clf</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">clfds</span> <span class="o">=</span> <span class="kc">None</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">end4</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">outputfile</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&#34;.\result2.shp&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Running time2: </span><span class="si">%s</span><span class="s1"> Seconds&#39;</span><span class="o">%</span><span class="p">(</span><span class="n">end4</span><span class="o">-</span><span class="n">start4</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">PolygonizeTheRaster</span><span class="p">(</span><span class="sa">r</span><span class="s2">&#34;.\result.tif&#34;</span><span class="p">,</span><span class="n">outputfile</span><span class="p">)</span>
+</span></span></code></pre></div><p>当然还是上文的原因，分类在影像中的标记ID是1、2、3等等数值，因此用一般的栅格查看软件很难从肉眼进行查看。这里为了方便读者查看以及制图，我还进行了栅格转矢量的操作，这样放到arcmap中能清晰的查看分类情况。</p>
+<p>最后的分类结果：</p>
+<p>再看下细节：</p>
+<p>森林用地的话，大体还是分类非常完美的。</p>
+<p>对人类活动区也是得到了比较好的分类效果。</p>
+<p>裸地也很棒</p>
+<p>水系的分类效果就很差了，原因可能是特征不够。</p>
+<h3 id="结语">结语</h3>
+<p>总的来说分类结果还是听良好的，一方面是研究区小，另一方面我选的样本点也足够多，目前还没有在大幅影像上尝试进行分类，我的笔记本光是特征构建都要一个半小时，实在是做不了。</p>
+<p>面向对象分类是本科大三一直和老师研究的内容之一，原本是探讨尺度效应和多尺度分割的契合点，不过随时间的推进没能实验出什么好效果，那会用易康不停地调参数，不停地实验，有时候调到了半夜两三点都正常。很可惜那时候python学的不精，没能利用好现有的资源高效的进行试验，不然可能又能有一篇好论文了。</p>
+<p>不过这也算是了却了一番心愿吧，一直很感谢本科老师的悉心培养，这个算法的开源实现，意味着这个实验念叨到今天也算可以放一放了。接下来的技术文可能会更着重深度学习语义分割网络的心得分享。</p>
+          
+
+
+      </article>
+
+      
+        <ul class="post-pager blog-post-pager">
+          
+            <li class="pager-prev">
+              <a href="https://jerryc2009.github.io/post/shp%E6%93%8D%E4%BD%9C/" data-bs-toggle="tooltip" data-bs-placement="top" title="Python的各种矢量操作合集">&larr; 前一篇</a>
+            </li>
+          
+          
+            <li class="pager-next">
+              <a href="https://jerryc2009.github.io/post/paddleocrapp/" data-bs-toggle="tooltip" data-bs-placement="top" title="OCR应用：python开发表格批量识别小应用记录">后一篇 &rarr;</a>
+            </li>
+          
+        </ul>
+      
+
+
+      
+
+    </div>
+  </div>
+</div>
+
+    
+      
+<footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <ul class="list-inline text-center footer-links">
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="mailto:jerrychoices1998@gmail.com" title="Email me" aria-label="Email me">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fas fa-envelope fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+            
+              Quill Joins Stars
+            
+            &nbsp;&bull;&nbsp;
+          
+          &copy;
+          
+            2023
+          
+
+          
+            &nbsp;&bull;&nbsp;
+          
+          
+            <a href="https://jerryc2009.github.io/">Quill Joins Stars</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          由 <a href="https://gohugo.io">Hugo v0.146.7</a> 强力驱动 &nbsp;&bull;&nbsp; 主题 <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> 移植自 <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+      
+
+      <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="https://jerryc2009.github.io/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="https://jerryc2009.github.io/js/load-photoswipe.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>环境部署 on Quill Joins Stars</title>
+    <link>https://jerryc2009.github.io/categories/%E7%8E%AF%E5%A2%83%E9%83%A8%E7%BD%B2/</link>
+    <description>Recent content in 环境部署 on Quill Joins Stars</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>jerrychoices1998@gmail.com (Quill Joins Stars)</managingEditor>
+    <webMaster>jerrychoices1998@gmail.com (Quill Joins Stars)</webMaster>
+    <lastBuildDate>Sun, 03 Jul 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jerryc2009.github.io/categories/%E7%8E%AF%E5%A2%83%E9%83%A8%E7%BD%B2/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>我的开发环境部署</title>
+      <link>https://jerryc2009.github.io/post/%E5%BC%80%E5%8F%91%E9%83%A8%E7%BD%B2/</link>
+      <pubDate>Sun, 03 Jul 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/%E5%BC%80%E5%8F%91%E9%83%A8%E7%BD%B2/</guid>
+      <description>&lt;p&gt;作为&lt;code&gt;python&lt;/code&gt;的重度使用者，其实轻量IDE更符合我的生产环境，而且经常要呆着笔记本东跑西跑，偶尔还要编辑&lt;code&gt;html&lt;/code&gt;和&lt;code&gt;C++&lt;/code&gt;，那&lt;a href=&#34;https://code.visualstudio.com/&#34;&gt;&lt;code&gt;vscode&lt;/code&gt;&lt;/a&gt;简直不要太适合我。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

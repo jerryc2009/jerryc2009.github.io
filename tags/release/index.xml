@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Release on Quill Joins Stars</title>
+    <link>http://localhost:49991/tags/release/</link>
+    <description>Recent content in Release on Quill Joins Stars</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>jerrychoices1998@gmail.com (Quill Joins Stars)</managingEditor>
+    <webMaster>jerrychoices1998@gmail.com (Quill Joins Stars)</webMaster>
+    <lastBuildDate>Mon, 11 May 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:49991/tags/release/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Beautiful Hugo Bootstrap 5 upgrade!</title>
+      <link>http://localhost:49991/post/2026-05-11-release/</link>
+      <pubDate>Mon, 11 May 2026 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>http://localhost:49991/post/2026-05-11-release/</guid>
+      <description>&lt;p&gt;Beautiful Hugo has upgraded to Bootstrap v5, with a modernized feature set with dark mode support, AI summary limit controls, upgraded dependencies, and several new shortcodes.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

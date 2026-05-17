@@ -1,0 +1,665 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-cn" itemscope itemtype="http://schema.org/WebPage" data-theme="light">
+  <head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+ 
+
+
+    <title>爬虫：selenium自动化框架爬取采招网的招标信息</title>
+
+  <meta name="description" content="基于selenium自动化框架爬取招标信息，并制定客制化功能">
+  <meta name="author" content="Quill Joins Stars"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/#website",
+  "@type": "WebSite",
+  "name": "Quill Joins Stars",
+  "url": "https://jerryc2009.github.io/"
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/#organization",
+  "@type": "Organization",
+  "name": "Quill Joins Stars",
+  "url": "https://jerryc2009.github.io/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/post/seleniumscrapy/",
+  "@type": "WebPage",
+  "breadcrumb": {
+    "@id": "https://jerryc2009.github.io/post/seleniumscrapy/#breadcrumb"
+  },
+  "name": "爬虫：selenium自动化框架爬取采招网的招标信息",
+  "url": "https://jerryc2009.github.io/post/seleniumscrapy/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/post/seleniumscrapy/#breadcrumb",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "item": "https://jerryc2009.github.io/",
+      "name": "Home",
+      "position": 1
+    },
+    {
+      "@type": "ListItem",
+      "item": "https://jerryc2009.github.io/post/",
+      "name": "Posts",
+      "position": 2
+    },
+    {
+      "@type": "ListItem",
+      "item": "https://jerryc2009.github.io/post/seleniumscrapy/",
+      "name": "爬虫：selenium自动化框架爬取采招网的招标信息",
+      "position": 3
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@id": "https://jerryc2009.github.io/post/seleniumscrapy/#article",
+  "@type": "Article",
+  "author": {
+    "@id": "https://jerryc2009.github.io/#author",
+    "name": "Quill Joins Stars",
+    "url": "https://jerryc2009.github.io/"
+  },
+  "dateCreated": "2022-09-22T00:00:00+00:00",
+  "dateModified": "2022-09-22T00:00:00+00:00",
+  "datePublished": "2022-09-22T00:00:00+00:00",
+  "description": "基于selenium自动化框架爬取招标信息，并制定客制化功能",
+  "headline": "爬虫：selenium自动化框架爬取采招网的招标信息",
+  "image": "https://jerryc2009.github.io/img/avatar-icon.png",
+  "inLanguage": "zh-cn",
+  "isPartOf": {
+    "@id": "https://jerryc2009.github.io/post/seleniumscrapy/"
+  },
+  "keywords": [
+    "selenium",
+    "PySimpleGui",
+    "pyinstaller",
+    "chromedriver"
+  ],
+  "mainEntityOfPage": {
+    "@id": "https://jerryc2009.github.io/post/seleniumscrapy/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "logo": {
+      "@type": "ImageObject",
+      "height": 60,
+      "url": "https://jerryc2009.github.io/img/avatar-icon.png",
+      "width": 60
+    },
+    "name": "Quill Joins Stars"
+  },
+  "wordCount": 587
+}
+</script>
+
+
+<meta property="og:url" content="https://jerryc2009.github.io/post/seleniumscrapy/">
+  <meta property="og:site_name" content="Quill Joins Stars">
+  <meta property="og:title" content="爬虫：selenium自动化框架爬取采招网的招标信息">
+  <meta property="og:description" content="基于selenium自动化框架爬取招标信息，并制定客制化功能">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2022-09-22T00:00:00+00:00">
+    <meta property="article:modified_time" content="2022-09-22T00:00:00+00:00">
+    <meta property="article:tag" content="Selenium">
+    <meta property="article:tag" content="PySimpleGui">
+    <meta property="article:tag" content="Pyinstaller">
+    <meta property="article:tag" content="Chromedriver">
+
+  <meta name="twitter:title" content="爬虫：selenium自动化框架爬取采招网的招标信息" />
+  <meta name="twitter:description" content="基于selenium自动化框架爬取招标信息，并制定客制化功能">
+  <meta name="twitter:image" content="https://jerryc2009.github.io/img/avatar-icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href='https://jerryc2009.github.io/img/favicon.ico' rel='icon' type='image/x-icon'/>
+  <meta name="generator" content="Hugo 0.146.7">
+  <link rel="alternate" href="https://jerryc2009.github.io/index.xml" type="application/rss+xml" title="Quill Joins Stars"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.css" integrity="sha384-UA8juhPf75SzzAMA/4fo3yOU7sBJ0om7SCD2GHq0fZqZco6tr1UCV7nUbk9J90JM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/brands.css" integrity="sha384-+PvcAGLOWIanfjuRoscHUyZB100N7wP779T8D3ao0FniyFFKMw9MIJpgtJO3+pdF" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/fontawesome.css" integrity="sha384-mj4mLShEAyWi4Bui9LmFkAjPYWof6WrG8DfS8ebHhjm4/MClMqMMHpQzehNk5HeM" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/regular.css" integrity="sha384-eS8Ja07iO8AOH11Hzegc5aZyN8CpY+oFwClH6MIlOKUOA3J4Oqjt8Xia9VUSU0GB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/solid.css" integrity="sha384-LpGibDKKReBRP3epUOaN9WBgkrQ1pJIvrrTugkYxVQgDvYuMCRaXk6YkrZ/h3aWk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg.css" integrity="sha384-V18zH+yIEosaHAByV0h4dqHHMPzBxZ7CYz9GQ1YsLTE9QIkEme0jAw9Qir7aIFT+" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/svg-with-js.css" integrity="sha384-K25UPiwKhSAcEPQskU+UjXpz4iScCTNX5tcEpAGp1hQFNkOoIIwZiV69SfEfaRjK" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-font-face.css" integrity="sha384-YFnAdl87B7pW+Vhp7w9pvA8ZdBL8DQni4/++wrZ0f7o/Sc0pyThczmxZk9xLyc0Z" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v4-shims.css" integrity="sha384-FnTDI00psVcN3KkfAip/6yRCeN17N3R7HZoAj+2+nttp8n1/vHfYUWvlscoUUhGJ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.2.0/css/v5-font-face.css" integrity="sha384-FUMXkSpZU/e6Ua2owr0Mktp/gtxxiK1OgCS1vDr8Lsz+gbyDFMSiKeHBRa07EjDn" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"><link rel="stylesheet" href="https://jerryc2009.github.io/css/main.css" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" /><link rel="stylesheet" href="https://jerryc2009.github.io/css/syntax.css" /><link rel="stylesheet" href="https://jerryc2009.github.io/css/codeblock.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-light navbar-custom fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="https://jerryc2009.github.io/">Quill Joins Stars</a>
+    <div class="d-flex align-items-center">
+      
+      
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="切换导航">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="navbar-nav ms-auto">
+        
+          
+            <li class="nav-item" >
+              <a class="nav-link" title="about" href="/page/about/">about</a>
+            </li>
+          
+        
+
+          
+
+        
+      </ul>
+      
+
+
+    </div>
+
+    
+    
+      
+        <div class="avatar-container">
+          <div class="avatar-img-border">
+            <a title="Quill Joins Stars" href="https://jerryc2009.github.io/">
+              <img class="avatar-img" src="https://jerryc2009.github.io/img/avatar-icon.png" alt="Quill Joins Stars" />
+             
+            </a>
+          </div>
+        </div>
+      
+    
+
+  </div>
+</nav>
+
+
+
+
+
+    
+
+
+
+
+  
+
+  <header class="header-section ">
+    
+    
+    <div class="intro-header no-img">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <div class="post-heading">
+              
+              
+                <h1>爬虫：selenium自动化框架爬取采招网的招标信息</h1>
+              
+              
+              
+              
+
+
+              
+                <span class="post-meta">
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;发表于 September 22, 2022
+  
+  
+  
+    &nbsp;|&nbsp;<i class="fas fa-book"></i>&nbsp;587&nbsp;个字
+  
+  
+  
+</span>
+
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    
+
+
+  </header>
+
+
+    
+  <div class="container" role="main">
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <article role="main" class="blog-post">
+          
+
+          
+
+
+          <p>老板要求做个招标信息采集工具，方便对过往招标成功案例进行分析，理论上开个会员就能批量将历年数据导出了，但是这个网站的会员好像很贵，而且我们也不需要那么多数据，光是它摆在明面的数据就足以分析一部分内容了，结果内容要导出到excel，那总的来说就是选一个爬虫工具，还有进行excel内容的输出。</p>
+<h3 id="爬虫工具选择">爬虫工具选择</h3>
+<p>其实也没什么选择可以做，本科的时候用了<code>selenium</code>爬取过海岸线异步加载数据，然后经典的爬虫逻辑<code>request</code>+<code>beautifulsoup</code>解析网页结构，但是要爬取的这个网页，其实内容是表格异步加载，通常无法直接使用request获取整个页面的信息。那没法了，只能旧饭重炒。</p>
+<p>selenium是基于浏览器内核的自动化框架，其实就是模拟人的操作去获取网页信息，这样如果人在打开网页的时候稍微停顿一下，就能获取表格内容的异步加载了，当然我只能想到这种异步爬取方法，其他更厉害的爬虫手段可能涉及非法爬虫，我也不太敢操作。这个自动化框架是模拟人的操作，所以一定程度上可以规避反爬虫手段。当然麻烦的点就是对应浏览器的驱动安装，首先必须要有浏览器，然后还要找到对应浏览器的内核驱动，这些安装方法其实在网上很多文章，这里也不赘述了。</p>
+<h3 id="待爬取网页的分析">待爬取网页的分析</h3>
+<p>网页地址是<code>https://www.bidcenter.com.cn/</code>，但是循路往前搜索发现，比如我要搜索“无人机”，其实主要信息集中在网址：</p>
+<p><code>https://search.bidcenter.com.cn/search?keywords=%e6%97%a0%e4%ba%ba%e6%9c%ba</code></p>
+<p>，这里的<code>keywords=</code>后面的乱码是中文转换的<code>urlcode</code>，当然这里也就提一嘴，实际在后文爬取中，利用浏览器内核会自动转换成urlcode，我一开始不知道还去查了一下如何转换为这种码。话说回来，对上面的这串主信息网址进行分析，发现其url规律很明显，主要是主页地址加上<code>/search？</code>，然后关联keywords，那这样的话，我们可以根据不同要求，在url中替换keywords就能实现对不同关键词的检索结果的请求。</p>
+<p>进一步分析，通过chrome的检查工具，锁定我们所需要的表信息集中在<code>&lt;searchlist&gt;</code>中：</p>
+<p>利用xpath可以很轻易地获取这个标签下所有的<code>text</code>文本内容，这样我们复制该标签的xpath，然后利用selenium解析该xpath下的text文本：</p>
+<p>代码编写方法如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-PYTHON" data-lang="PYTHON"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">selenium</span> <span class="kn">import</span> <span class="n">webdriver</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">selenium.webdriver.chrome.options</span> <span class="kn">import</span> <span class="n">Options</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">driver</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;https://search.bidcenter.com.cn/search?keywords=</span><span class="si">%e</span><span class="s1">6</span><span class="si">%97%</span><span class="s1">a0</span><span class="si">%e</span><span class="s1">4%ba%ba</span><span class="si">%e</span><span class="s1">6</span><span class="si">%9c</span><span class="s1">%ba&amp;diqu=20&amp;type=4&amp;mod=0&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">driver</span><span class="o">.</span><span class="n">implicitly_wait</span><span class="p">(</span><span class="n">time_to_wait</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">xpath</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">find_element_by_xpath</span><span class="p">(</span><span class="s1">&#39;//*[@id=&#34;searchListArea&#34;]&#39;</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl"><span class="n">tes</span><span class="o">=</span><span class="n">xpath</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span></code></pre></div><p>到这里，tes内就包含了该表的所有内容。接下来就是繁琐的内容解析归类输出到excel中，但是这个我想放在后文中一块叙述。</p>
+<h3 id="多页爬取的方法">多页爬取的方法</h3>
+<p>上个内容中，我们只爬取了一页，但是实际网页中的内容，是非常多的，一页仅仅显示了40个中标结果，我们想要爬取第二页的内容咋办呢，打开浏览器第二页，观察url的变化，发现url多了一个关联标签<code>page=2</code>：</p>
+<p><code>https://search.bidcenter.com.cn/search?keywords=%E6%97%A0%E4%BA%BA%E6%9C%BA&amp;mod=0&amp;page=2</code></p>
+<p>那方法就很明了了呀，利用python字符串串联的功能，定义两个变量，一个是搜索keywords的变量，一个是page的页数，就能制定自己程序开发时所输入的参数了。</p>
+<h3 id="整体爬取函数编写">整体爬取函数编写</h3>
+<p>这里程序的设计思路基本还是比较简单的，我先直接放代码：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-PYTHON" data-lang="PYTHON"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">selenium</span> <span class="kn">import</span> <span class="n">webdriver</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">time</span><span class="o">,</span><span class="nn">csv</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">selenium.webdriver.chrome.options</span> <span class="kn">import</span> <span class="n">Options</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">chrome_options</span><span class="o">=</span><span class="n">Options</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">chrome_options</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--headless&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">browser</span> <span class="o">=</span> <span class="n">webdriver</span><span class="o">.</span><span class="n">Chrome</span><span class="p">(</span><span class="n">chrome_options</span><span class="o">=</span><span class="n">chrome_options</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">is_valid_date</span><span class="p">(</span><span class="n">strdate</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;&#39;&#39;判断是否是一个有效的日期字符串&#39;&#39;&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">try</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="s2">&#34;:&#34;</span> <span class="ow">in</span> <span class="n">strdate</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">time</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">strdate</span><span class="p">,</span> <span class="s2">&#34;%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">time</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">strdate</span><span class="p">,</span> <span class="s2">&#34;%Y-%m-</span><span class="si">%d</span><span class="s2">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="kc">True</span>
+</span></span><span class="line"><span class="cl">    <span class="k">except</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="kc">False</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">crab</span><span class="p">(</span><span class="n">search_str</span><span class="p">,</span> <span class="n">save_csv_path</span><span class="p">,</span> <span class="n">pages</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dic</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;中标结果&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;地区&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;中标金额&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;中标时间&#39;</span><span class="p">:</span> <span class="kc">None</span> <span class="p">,</span> <span class="s1">&#39;页数&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="n">header</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">dic</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+</span></span><span class="line"><span class="cl">    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">save_csv_path</span><span class="p">,</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;utf-8-sig&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">csvfile</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">csvfile</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="n">header</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl">        <span class="n">writer</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>  
+</span></span><span class="line"><span class="cl">        <span class="n">csvtest</span> <span class="o">=</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl">        <span class="n">driver</span> <span class="o">=</span> <span class="n">webdriver</span><span class="o">.</span><span class="n">Chrome</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">pages</span><span class="p">)</span><span class="o">==</span><span class="mi">1</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;页数&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">pages</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="n">driver</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;https://search.bidcenter.com.cn/search?keywords=&#39;</span> <span class="o">+</span> <span class="n">search_str</span> <span class="o">+</span> <span class="s1">&#39;&amp;diqu=20&amp;type=4&amp;mod=0&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="n">driver</span><span class="o">.</span><span class="n">implicitly_wait</span><span class="p">(</span><span class="n">time_to_wait</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="n">xpath</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">find_element_by_xpath</span><span class="p">(</span><span class="s1">&#39;//*[@id=&#34;searchListArea&#34;]&#39;</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl">            <span class="n">tes</span><span class="o">=</span><span class="n">xpath</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">tes</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">                <span class="k">if</span> <span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">][:</span><span class="mi">4</span><span class="p">]</span><span class="o">==</span><span class="s1">&#39;中标结果&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;中标结果&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">5</span><span class="p">:]</span>
+</span></span><span class="line"><span class="cl">                <span class="k">elif</span> <span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">][:</span><span class="mi">4</span><span class="p">]</span><span class="o">==</span><span class="s1">&#39;中标金额&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">&lt;</span><span class="mi">16</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                        <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;中标金额&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">5</span><span class="p">:]</span>
+</span></span><span class="line"><span class="cl">                    <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                        <span class="k">continue</span>
+</span></span><span class="line"><span class="cl">                <span class="k">elif</span> <span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">][:</span><span class="mi">2</span><span class="p">]</span><span class="o">==</span><span class="s1">&#39;广西&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;地区&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">                <span class="k">elif</span> <span class="n">is_valid_date</span><span class="p">(</span><span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">]):</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;中标时间&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">(</span><span class="n">csvtest</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">elif</span> <span class="nb">int</span><span class="p">(</span><span class="n">pages</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">1</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">driver</span><span class="o">.</span><span class="n">implicitly_wait</span><span class="p">(</span><span class="n">pages</span><span class="o">*</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">pages</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">                <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;页数&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">j</span>
+</span></span><span class="line"><span class="cl">                <span class="n">driver</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;https://search.bidcenter.com.cn/search?keywords=&#39;</span> <span class="o">+</span> <span class="n">search_str</span> <span class="o">+</span> <span class="s1">&#39;&amp;diqu=20&amp;type=4&amp;mod=0&amp;page=&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">j</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">                <span class="n">xpath</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">find_element_by_xpath</span><span class="p">(</span><span class="s1">&#39;//*[@id=&#34;searchListArea&#34;]&#39;</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl">                <span class="n">tes</span><span class="o">=</span><span class="n">xpath</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">                <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">tes</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">                    <span class="k">if</span> <span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">][:</span><span class="mi">4</span><span class="p">]</span><span class="o">==</span><span class="s1">&#39;中标结果&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                        <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;中标结果&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">5</span><span class="p">:]</span>    
+</span></span><span class="line"><span class="cl">                    <span class="k">elif</span> <span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">][:</span><span class="mi">4</span><span class="p">]</span><span class="o">==</span><span class="s1">&#39;中标金额&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">])</span><span class="o">&lt;</span><span class="mi">16</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                            <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;中标金额&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">5</span><span class="p">:]</span>
+</span></span><span class="line"><span class="cl">                        <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                            <span class="k">continue</span>
+</span></span><span class="line"><span class="cl">                    <span class="k">elif</span> <span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">][:</span><span class="mi">2</span><span class="p">]</span><span class="o">==</span><span class="s1">&#39;广西&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                        <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;地区&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">                    <span class="k">elif</span> <span class="n">is_valid_date</span><span class="p">(</span><span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">]):</span>
+</span></span><span class="line"><span class="cl">                        <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;中标时间&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">                        <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">(</span><span class="n">csvtest</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">                <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">browser</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">browser</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>  
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">end</span><span class="o">-</span><span class="n">start</span>  
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="n">crab</span><span class="p">(</span><span class="s1">&#39;无人机&#39;</span><span class="p">,</span> <span class="s1">&#39;testwe3.csv&#39;</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+</span></span></code></pre></div><p>上述代码中，</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-PYTHON" data-lang="PYTHON"><span class="line"><span class="cl"><span class="n">chrome_options</span><span class="o">=</span><span class="n">Options</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">chrome_options</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--headless&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">browser</span> <span class="o">=</span> <span class="n">webdriver</span><span class="o">.</span><span class="n">Chrome</span><span class="p">(</span><span class="n">chrome_options</span><span class="o">=</span><span class="n">chrome_options</span><span class="p">)</span>
+</span></span></code></pre></div><p>三行主要是设置运行时不显示浏览器具体操作，这里注释掉的话可以看浏览器自动化操作的过程。</p>
+<p><code>is_valid_date(strdate)</code>函数主要对日期进行处理，为了判断和正则化日期并保存到excel中，这个函数还是很有必要的。</p>
+<p>主函数是<code>crab()</code>，需要的参数在上文中阅读过来的话，应该都很明了了，主要就是关键词和页数，还有csv保存的地方。在selenium解析xpath下的text后，就是多重if判断进行内容的解析，整体程序设计完成。</p>
+<h3 id="程序界面设计">程序界面设计</h3>
+<p>界面的设计仿造之前的敏捷开发案例，直接修改其中几个控件就能使用，在这里还扩展了一些内容，可以从固定某页爬取到某页，而不是只能从第一页开始爬，比较有趣的地方是这次爬取到csv的信息，爬取完成后程序会帮使用者打开该文件，主要是利用<code>os</code>包完成。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-PYTHON" data-lang="PYTHON"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">gui</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">sg</span><span class="o">.</span><span class="n">theme</span><span class="p">(</span><span class="s1">&#39;LightGrey1&#39;</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl">    <span class="n">layout</span> <span class="o">=</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">            <span class="p">[</span><span class="n">sg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s1">&#39;爬取关键词:&#39;</span><span class="p">,</span><span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">)),</span> <span class="n">sg</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="s1">&#39;请输入需要爬取的关键词，如“无人机”&#39;</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s1">&#39;crabekeyword&#39;</span><span class="p">)],</span>
+</span></span><span class="line"><span class="cl">                <span class="p">[</span><span class="n">sg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s1">&#39;CSV保存路径:&#39;</span><span class="p">,</span><span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">)),</span> <span class="n">sg</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="s1">&#39;输入后程序会自行创建，需要带有拓展名‘.csv’&#39;</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="s1">&#39;csvpath&#39;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">49</span><span class="p">)],</span>
+</span></span><span class="line"><span class="cl">                   <span class="p">[</span> <span class="n">sg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s1">&#39;自定义爬取页:&#39;</span><span class="p">,</span><span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">)),</span> <span class="n">sg</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="s1">&#39;请输入第一页&#39;</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="s1">&#39;startnum&#39;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">22</span><span class="p">),</span> <span class="n">sg</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="s1">&#39;请输入最后一页&#39;</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="s1">&#39;endnum&#39;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">22</span><span class="p">)],</span>
+</span></span><span class="line"><span class="cl">            <span class="p">[</span> <span class="n">sg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s1">&#39;睡眠时间:&#39;</span><span class="p">,</span><span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">)),</span> <span class="n">sg</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="s1">&#39;如果发现缺少页数，可以适当提高该参数，一般为‘5’&#39;</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="s1">&#39;sleeptime&#39;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">52</span><span class="p">)],</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">[</span><span class="n">sg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s1">&#39;程序运行记录&#39;</span><span class="p">,</span><span class="n">justification</span><span class="o">=</span><span class="s1">&#39;center&#39;</span><span class="p">)],</span>
+</span></span><span class="line"><span class="cl">            <span class="p">[</span><span class="n">sg</span><span class="o">.</span><span class="n">Output</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span><span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">10</span><span class="p">))],</span>
+</span></span><span class="line"><span class="cl">            <span class="p">[</span><span class="n">sg</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s1">&#39;开始爬取&#39;</span><span class="p">)]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">]</span>    
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">window</span> <span class="o">=</span> <span class="n">sg</span><span class="o">.</span><span class="n">Window</span><span class="p">(</span><span class="s1">&#39;广西招标情况爬取工具&#39;</span><span class="p">,</span> <span class="n">layout</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="n">default_element_size</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">event</span><span class="p">,</span> <span class="n">values</span> <span class="o">=</span> <span class="n">window</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">event</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;关闭&#39;</span><span class="p">):</span>   <span class="c1"># 如果用户关闭窗口或点击`关闭`</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">event</span> <span class="o">==</span> <span class="s1">&#39;开始爬取&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="nb">print</span><span class="p">(</span><span class="s2">&#34;程序运行完成以后，会自动打开文件，请稍等&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="nb">print</span><span class="p">(</span><span class="s2">&#34;总花费时间  &#34;</span> <span class="p">,</span> <span class="n">foo</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="s1">&#39;crabekeyword&#39;</span><span class="p">],</span> <span class="n">values</span><span class="p">[</span><span class="s1">&#39;csvpath&#39;</span><span class="p">],</span> <span class="n">values</span><span class="p">[</span><span class="s1">&#39;startnum&#39;</span><span class="p">],</span> <span class="n">values</span><span class="p">[</span><span class="s1">&#39;endnum&#39;</span><span class="p">],</span> <span class="n">values</span><span class="p">[</span><span class="s1">&#39;sleeptime&#39;</span><span class="p">]))</span>
+</span></span><span class="line"><span class="cl">            <span class="n">os</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s2">&#34;explorer.exe </span><span class="si">%s</span><span class="s2">&#34;</span> <span class="o">%</span> <span class="n">values</span><span class="p">[</span><span class="s1">&#39;csvpath&#39;</span><span class="p">])</span>  
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">window</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></span></code></pre></div><h3 id="整体代码">整体代码</h3>
+<p>这里给出程序设计的总体代码：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-PYTHON" data-lang="PYTHON"><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">os</span><span class="o">,</span><span class="nn">time</span><span class="o">,</span><span class="nn">csv</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">PySimpleGUI</span> <span class="k">as</span> <span class="nn">sg</span>    
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">selenium</span> <span class="kn">import</span> <span class="n">webdriver</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">selenium.webdriver.chrome.options</span> <span class="kn">import</span> <span class="n">Options</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">is_valid_date</span><span class="p">(</span><span class="n">strdate</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;&#39;&#39;判断是否是一个有效的日期字符串&#39;&#39;&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">try</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="s2">&#34;:&#34;</span> <span class="ow">in</span> <span class="n">strdate</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">time</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">strdate</span><span class="p">,</span> <span class="s2">&#34;%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">time</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">strdate</span><span class="p">,</span> <span class="s2">&#34;%Y-%m-</span><span class="si">%d</span><span class="s2">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="kc">True</span>
+</span></span><span class="line"><span class="cl">    <span class="k">except</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="kc">False</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">foo</span><span class="p">(</span><span class="n">search_str</span><span class="p">,</span> <span class="n">save_csv_path</span><span class="p">,</span> <span class="n">startpage</span><span class="p">,</span> <span class="n">endpage</span><span class="p">,</span> <span class="n">sleeptime</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">chrome_options</span><span class="o">=</span><span class="n">Options</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">chrome_options</span><span class="o">.</span><span class="n">headless</span> <span class="o">=</span> <span class="kc">True</span>
+</span></span><span class="line"><span class="cl">    <span class="n">driver</span> <span class="o">=</span> <span class="n">webdriver</span><span class="o">.</span><span class="n">Chrome</span><span class="p">(</span><span class="n">options</span><span class="o">=</span><span class="n">chrome_options</span><span class="p">)</span>    
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dic</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;中标结果&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;地区&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;中标金额&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;中标时间&#39;</span><span class="p">:</span> <span class="kc">None</span> <span class="p">,</span> <span class="s1">&#39;页数&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="n">header</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">dic</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+</span></span><span class="line"><span class="cl">    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">save_csv_path</span><span class="p">,</span><span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;utf-8-sig&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">csvfile</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">csvfile</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="n">header</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl">        <span class="n">writer</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>  
+</span></span><span class="line"><span class="cl">        <span class="n">csvtest</span> <span class="o">=</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">startpage</span><span class="p">)</span><span class="o">==</span><span class="mi">1</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">endpage</span><span class="p">)</span><span class="o">==</span><span class="mi">1</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;页数&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">startpage</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="n">driver</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;https://search.bidcenter.com.cn/search?keywords=&#39;</span> <span class="o">+</span> <span class="n">search_str</span> <span class="o">+</span> <span class="s1">&#39;&amp;diqu=20&amp;type=4&amp;mod=0&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="n">driver</span><span class="o">.</span><span class="n">implicitly_wait</span><span class="p">(</span><span class="n">time_to_wait</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="n">xpath</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">find_element_by_xpath</span><span class="p">(</span><span class="s1">&#39;//*[@id=&#34;searchListArea&#34;]&#39;</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl">            <span class="n">tes</span><span class="o">=</span><span class="n">xpath</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">tes</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">                <span class="k">if</span> <span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">][:</span><span class="mi">4</span><span class="p">]</span><span class="o">==</span><span class="s1">&#39;中标结果&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;中标结果&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">5</span><span class="p">:]</span>
+</span></span><span class="line"><span class="cl">                <span class="k">elif</span> <span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">][:</span><span class="mi">4</span><span class="p">]</span><span class="o">==</span><span class="s1">&#39;中标金额&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">&lt;</span><span class="mi">16</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                        <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;中标金额&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">5</span><span class="p">:]</span>
+</span></span><span class="line"><span class="cl">                    <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                        <span class="k">continue</span>
+</span></span><span class="line"><span class="cl">                <span class="k">elif</span> <span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">][:</span><span class="mi">2</span><span class="p">]</span><span class="o">==</span><span class="s1">&#39;广西&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;地区&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">                <span class="k">elif</span> <span class="n">is_valid_date</span><span class="p">(</span><span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">]):</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;中标时间&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">(</span><span class="n">csvtest</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">elif</span> <span class="nb">int</span><span class="p">(</span><span class="n">endpage</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">1</span> <span class="ow">or</span> <span class="nb">int</span><span class="p">(</span><span class="n">endpage</span><span class="p">)</span><span class="o">==</span><span class="nb">int</span><span class="p">(</span><span class="n">startpage</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">driver</span><span class="o">.</span><span class="n">implicitly_wait</span><span class="p">(</span><span class="n">endpage</span><span class="o">*</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">startpage</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">endpage</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">                <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;页数&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">j</span>
+</span></span><span class="line"><span class="cl">                <span class="n">driver</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;https://search.bidcenter.com.cn/search?keywords=&#39;</span> <span class="o">+</span> <span class="n">search_str</span> <span class="o">+</span> <span class="s1">&#39;&amp;diqu=20&amp;type=4&amp;mod=0&amp;page=&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">j</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">                <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">sleeptime</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">                <span class="n">xpath</span> <span class="o">=</span> <span class="n">driver</span><span class="o">.</span><span class="n">find_element_by_xpath</span><span class="p">(</span><span class="s1">&#39;//*[@id=&#34;searchListArea&#34;]&#39;</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl">                <span class="n">tes</span><span class="o">=</span><span class="n">xpath</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">                <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">tes</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">                    <span class="k">if</span> <span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">][:</span><span class="mi">4</span><span class="p">]</span><span class="o">==</span><span class="s1">&#39;中标结果&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                        <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;中标结果&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">5</span><span class="p">:]</span>    
+</span></span><span class="line"><span class="cl">                    <span class="k">elif</span> <span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">][:</span><span class="mi">4</span><span class="p">]</span><span class="o">==</span><span class="s1">&#39;中标金额&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">])</span><span class="o">&lt;</span><span class="mi">16</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                            <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;中标金额&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">5</span><span class="p">:]</span>
+</span></span><span class="line"><span class="cl">                        <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                            <span class="k">continue</span>
+</span></span><span class="line"><span class="cl">                    <span class="k">elif</span> <span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">][:</span><span class="mi">2</span><span class="p">]</span><span class="o">==</span><span class="s1">&#39;广西&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                        <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;地区&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">                    <span class="k">elif</span> <span class="n">is_valid_date</span><span class="p">(</span><span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">]):</span>
+</span></span><span class="line"><span class="cl">                        <span class="n">csvtest</span><span class="p">[</span><span class="s1">&#39;中标时间&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tes</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">                        <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">(</span><span class="n">csvtest</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">driver</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="n">driver</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>  
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">end</span><span class="o">-</span><span class="n">start</span>  
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">gui</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">sg</span><span class="o">.</span><span class="n">theme</span><span class="p">(</span><span class="s1">&#39;LightGrey1&#39;</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl">    <span class="n">layout</span> <span class="o">=</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">            <span class="p">[</span><span class="n">sg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s1">&#39;爬取关键词:&#39;</span><span class="p">,</span><span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">)),</span> <span class="n">sg</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="s1">&#39;请输入需要爬取的关键词，如“无人机”&#39;</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s1">&#39;crabekeyword&#39;</span><span class="p">)],</span>
+</span></span><span class="line"><span class="cl">                <span class="p">[</span><span class="n">sg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s1">&#39;CSV保存路径:&#39;</span><span class="p">,</span><span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">)),</span> <span class="n">sg</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="s1">&#39;输入后程序会自行创建，需要带有拓展名‘.csv’&#39;</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="s1">&#39;csvpath&#39;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">49</span><span class="p">)],</span>
+</span></span><span class="line"><span class="cl">                   <span class="p">[</span> <span class="n">sg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s1">&#39;自定义爬取页:&#39;</span><span class="p">,</span><span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">)),</span> <span class="n">sg</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="s1">&#39;请输入第一页&#39;</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="s1">&#39;startnum&#39;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">22</span><span class="p">),</span> <span class="n">sg</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="s1">&#39;请输入最后一页&#39;</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="s1">&#39;endnum&#39;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">22</span><span class="p">)],</span>
+</span></span><span class="line"><span class="cl">            <span class="p">[</span> <span class="n">sg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s1">&#39;睡眠时间:&#39;</span><span class="p">,</span><span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">)),</span> <span class="n">sg</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="s1">&#39;如果发现缺少页数，可以适当提高该参数，一般为‘5’&#39;</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="s1">&#39;sleeptime&#39;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">52</span><span class="p">)],</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">[</span><span class="n">sg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s1">&#39;程序运行记录&#39;</span><span class="p">,</span><span class="n">justification</span><span class="o">=</span><span class="s1">&#39;center&#39;</span><span class="p">)],</span>
+</span></span><span class="line"><span class="cl">            <span class="p">[</span><span class="n">sg</span><span class="o">.</span><span class="n">Output</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span><span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">10</span><span class="p">))],</span>
+</span></span><span class="line"><span class="cl">            <span class="p">[</span><span class="n">sg</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s1">&#39;开始爬取&#39;</span><span class="p">)]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="p">]</span>    
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">window</span> <span class="o">=</span> <span class="n">sg</span><span class="o">.</span><span class="n">Window</span><span class="p">(</span><span class="s1">&#39;广西招标情况爬取工具&#39;</span><span class="p">,</span> <span class="n">layout</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;宋体&#34;</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="n">default_element_size</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">event</span><span class="p">,</span> <span class="n">values</span> <span class="o">=</span> <span class="n">window</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">event</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;关闭&#39;</span><span class="p">):</span>   <span class="c1"># 如果用户关闭窗口或点击`关闭`</span>
+</span></span><span class="line"><span class="cl">            <span class="k">break</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">event</span> <span class="o">==</span> <span class="s1">&#39;开始爬取&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="nb">print</span><span class="p">(</span><span class="s2">&#34;程序运行完成以后，会自动打开文件，请稍等&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="nb">print</span><span class="p">(</span><span class="s2">&#34;总花费时间  &#34;</span> <span class="p">,</span> <span class="n">foo</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="s1">&#39;crabekeyword&#39;</span><span class="p">],</span> <span class="n">values</span><span class="p">[</span><span class="s1">&#39;csvpath&#39;</span><span class="p">],</span> <span class="n">values</span><span class="p">[</span><span class="s1">&#39;startnum&#39;</span><span class="p">],</span> <span class="n">values</span><span class="p">[</span><span class="s1">&#39;endnum&#39;</span><span class="p">],</span> <span class="n">values</span><span class="p">[</span><span class="s1">&#39;sleeptime&#39;</span><span class="p">]))</span>
+</span></span><span class="line"><span class="cl">            <span class="n">os</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s2">&#34;explorer.exe </span><span class="si">%s</span><span class="s2">&#34;</span> <span class="o">%</span> <span class="n">values</span><span class="p">[</span><span class="s1">&#39;csvpath&#39;</span><span class="p">])</span>  
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">window</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">gui</span><span class="p">()</span>
+</span></span></code></pre></div><p>利用pyinstaller打包以后，程序文件执行结果如下：</p>
+<h3 id="总结">总结</h3>
+<p>selenium爬虫是我本科毕业后第二次接触，但是它本身并不难用，因为是模拟人的浏览器行为，所以很容易能够绕过一些反爬虫手段如异步加载（这我自己也不知道算不算反爬虫），但是如果是用在生产环境的爬虫，其实整体程序环境的布置就很复杂，也是和之前的文章一样，为了方便甲方布置环境是不是得写个<code>.bat</code>？高低都得要。而且为了完整加载页面，这里利用了睡眠机制<code>time.sleep()</code>，人为加长了爬虫时间，那这样超大数据的爬取，比如爬个1000页，那不得几个小时过后了。因此要是真的投入到别的生产环境还是得研究异步加载的其他爬取手段。当然现在这个程序目前也够用，在当下看起来也够高效，那这活也算结束了。</p>
+          
+
+
+      </article>
+
+      
+        <ul class="post-pager blog-post-pager">
+          
+            <li class="pager-prev">
+              <a href="https://jerryc2009.github.io/post/paddleocrapp/" data-bs-toggle="tooltip" data-bs-placement="top" title="OCR应用：python开发表格批量识别小应用记录">&larr; 前一篇</a>
+            </li>
+          
+          
+            <li class="pager-next">
+              <a href="https://jerryc2009.github.io/post/geobiamask/" data-bs-toggle="tooltip" data-bs-placement="top" title="skimage进行超像素分割创建兴趣区的方法">后一篇 &rarr;</a>
+            </li>
+          
+        </ul>
+      
+
+
+      
+
+    </div>
+  </div>
+</div>
+
+    
+      
+<footer>
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-md-10 offset-md-1">
+        <ul class="list-inline text-center footer-links">
+          
+              <li class="list-inline-item" >
+		  <a rel="noopener noreferrer" href="mailto:jerrychoices1998@gmail.com" title="Email me" aria-label="Email me">
+		
+                  <span class="fa-stack fa-lg">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fas fa-envelope fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </li>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          <li class="list-inline-item">
+            <a href="/index.xml" title="RSS">
+              <span class="fa-stack fa-lg">
+                <i class="fas fa-circle fa-stack-2x"></i>
+                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+              </span>
+            </a>
+          </li>
+          
+          
+        </ul>
+        <p class="credits copyright text-muted">
+          
+            
+              Quill Joins Stars
+            
+            &nbsp;&bull;&nbsp;
+          
+          &copy;
+          
+            2023
+          
+
+          
+            &nbsp;&bull;&nbsp;
+          
+          
+            <a href="https://jerryc2009.github.io/">Quill Joins Stars</a>
+          
+        </p>
+        
+        <p class="credits theme-by text-muted">
+          由 <a href="https://gohugo.io">Hugo v0.146.7</a> 强力驱动 &nbsp;&bull;&nbsp; 主题 <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> 移植自 <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+      
+
+      <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/katex.min.js" integrity="sha384-Tt7wBxLKwSzFVRET4O4U9H6v8MNaQ/CjN2FMP4xFm0ErrFu6aNqoonRVW5W40iGI" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.45/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js" integrity="sha384-tcspKDb5tWvyRCOWzevlAeQgHeEzYdUHJpcgnIhcP9w4CnfD7DLAcS+k9QzLbRJO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="https://jerryc2009.github.io/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js" integrity="sha384-k8EKyYcONphQ7zH4cQ0888JapXwrLTXQl/Ue1/jYgjVYahln1NWpnt2S4IC56LNh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js" integrity="sha384-IiBVbUz6+U+Tbm/ijO2P0XRwcVzNfrMzloNLkrqHkbi6w5H0v6ie4fI9BIO4SwdK" crossorigin="anonymous"></script><script src="https://jerryc2009.github.io/js/load-photoswipe.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  </body>
+</html>

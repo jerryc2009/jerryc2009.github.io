@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SLIC on Quill Joins Stars</title>
+    <link>https://jerryc2009.github.io/tags/slic/</link>
+    <description>Recent content in SLIC on Quill Joins Stars</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>jerrychoices1998@gmail.com (Quill Joins Stars)</managingEditor>
+    <webMaster>jerrychoices1998@gmail.com (Quill Joins Stars)</webMaster>
+    <lastBuildDate>Fri, 05 Aug 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jerryc2009.github.io/tags/slic/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>GEOBIA：python实现遥感面向对象分类</title>
+      <link>https://jerryc2009.github.io/post/geobia/</link>
+      <pubDate>Fri, 05 Aug 2022 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/geobia/</guid>
+      <description>&lt;p&gt;易康（&lt;em&gt;eCognition&lt;/em&gt;）软件，熟悉遥感面向对象分类的朋友想必都不会陌生，德国几位老工程师开发出来的一个面向对象分类的非常牛的软件，可以用于医学和遥感等多光谱影像的面向对象分类。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

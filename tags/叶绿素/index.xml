@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>叶绿素 on Quill Joins Stars</title>
+    <link>https://jerryc2009.github.io/tags/%E5%8F%B6%E7%BB%BF%E7%B4%A0/</link>
+    <description>Recent content in 叶绿素 on Quill Joins Stars</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <managingEditor>jerrychoices1998@gmail.com (Quill Joins Stars)</managingEditor>
+    <webMaster>jerrychoices1998@gmail.com (Quill Joins Stars)</webMaster>
+    <lastBuildDate>Fri, 20 Aug 2021 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jerryc2009.github.io/tags/%E5%8F%B6%E7%BB%BF%E7%B4%A0/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Xgboost叶绿素含量时间序列预测</title>
+      <link>https://jerryc2009.github.io/post/xgboost%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E9%A2%84%E6%B5%8B/</link>
+      <pubDate>Fri, 20 Aug 2021 00:00:00 +0000</pubDate><author>jerrychoices1998@gmail.com (Quill Joins Stars)</author>
+      <guid>https://jerryc2009.github.io/post/xgboost%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E9%A2%84%E6%B5%8B/</guid>
+      <description>&lt;p&gt;这篇博文是记录我毕业设计的算法的一部分内容，其实也是主要参考了别人的机器学习时间序列预测算法，原本还有个LSTM，但是机子的环境调整不太行，一直运行出error，后续有机会再补上吧。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

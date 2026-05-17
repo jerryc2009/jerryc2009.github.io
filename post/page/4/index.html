@@ -346,7 +346,7 @@
           
         </div>
         
-  <ul class="post-pager">
+  <ul class="post-pager" data-infinite-pager>
     
       <li class="pager-prev">
         <a href="https://jerryc2009.github.io/post/page/3/">&larr; 上一页</a>
@@ -354,7 +354,7 @@
     
     
       <li class="pager-next">
-        <a href="https://jerryc2009.github.io/post/page/5/">下一页 &rarr;</a>
+        <a href="https://jerryc2009.github.io/post/page/5/" data-infinite-next>下一页 &rarr;</a>
       </li>
     
   </ul>
@@ -485,6 +485,96 @@
 
 
 
+<script>
+  (function () {
+    var postsList = document.querySelector("[data-infinite-posts]");
+    var sentinel = document.querySelector("[data-infinite-sentinel]");
+    var status = document.querySelector("[data-infinite-status]");
+    var pager = document.querySelector("[data-infinite-pager]");
+    var nextLink = document.querySelector("[data-infinite-next]");
+
+    if (!postsList || !sentinel || !status || !pager || !nextLink || !("IntersectionObserver" in window)) {
+      return;
+    }
+
+    var loading = false;
+
+    function showLoading() {
+      status.hidden = false;
+      status.textContent = "加载更多文章...";
+    }
+
+    function hideLoading() {
+      status.hidden = true;
+      status.textContent = "";
+    }
+
+    function appendNextPage() {
+      if (loading || !nextLink) {
+        return;
+      }
+
+      loading = true;
+      showLoading();
+
+      fetch(nextLink.href, { credentials: "same-origin" })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("Unable to load next page");
+          }
+          return response.text();
+        })
+        .then(function (html) {
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          var incomingPosts = doc.querySelectorAll("[data-infinite-posts] .post-preview");
+          var incomingNext = doc.querySelector("[data-infinite-next]");
+          var fragment = document.createDocumentFragment();
+
+          incomingPosts.forEach(function (post) {
+            fragment.appendChild(document.importNode(post, true));
+          });
+
+          postsList.appendChild(fragment);
+
+          if (incomingNext) {
+            nextLink.href = incomingNext.href;
+          } else {
+            pager.remove();
+            observer.disconnect();
+            sentinel.hidden = true;
+            status.hidden = false;
+            status.textContent = "已经到底了";
+            nextLink = null;
+          }
+        })
+        .catch(function () {
+          observer.disconnect();
+          pager.hidden = false;
+          status.hidden = false;
+          status.textContent = "自动加载失败，可以使用下一页继续浏览。";
+        })
+        .finally(function () {
+          if (nextLink) {
+            hideLoading();
+          }
+          loading = false;
+        });
+    }
+
+    sentinel.hidden = false;
+    pager.hidden = true;
+
+    var observer = new IntersectionObserver(function (entries) {
+      if (entries.some(function (entry) { return entry.isIntersecting; })) {
+        appendNextPage();
+      }
+    }, {
+      rootMargin: "600px 0px"
+    });
+
+    observer.observe(sentinel);
+  })();
+</script>
 
 
     
